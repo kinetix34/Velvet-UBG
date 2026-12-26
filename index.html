@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet | Home</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="icon" href="assets/logo-mini.png" type="image/x-icon">
+    <script src="chat/chat-config.js" defer></script>
+    <script src="assets/javascript.js" defer></script>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-brands/css/uicons-brands.css'>
+    <script src="https://kit.fontawesome.com/2347c50026.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap" rel="stylesheet">
+</head>
+<body data-theme="velvet">
+    <div class="app-shell">
+        <main class="main-content" id="main-content">
+            <section class="page-section home-page" id="home">
+                <div class="home-content">
+                    <p class="home-eyebrow">PUBLIC BETA 1</p>
+                    <h1><span data-site-name data-petal-title>Velvet</span></h1>
+                    <p class="home-description">new and upcoming ubg site?? 👀👀</p>
+                    <form class="home-search rose-glass" id="home-search-form">
+                        <label class="visually-hidden" for="home-search-input">Can't search the web in offline singlefile</label>
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input id="home-search-input" type="search" placeholder="Search anything or enter a website..." autocomplete="off">
+                        <button type="submit">
+                            <i class="fa-solid fa-magnifying-glass search-button-icon" aria-hidden="true"></i>
+                            <span>Search</span>
+                        </button>
+                    </form>
+                    <p class="home-search-hint" id="home-search-hint" role="status" aria-live="polite">(Searches open in proxy)</p>
+                    <div class="social-links">
+                        <h2>Developer Socials</h2>
+                        <div class="social-link-list">
+                            <a class="social-link" href="https://www.youtube.com/channel/UC-tbWjGPAxSZtopPolTvWug"><i class="fi fi-brands-youtube"></i>YouTube <span aria-hidden="true"></span></a>
+                            <a class="social-link" href="https://www.tiktok.com/@nickle746?is_from_webapp=1&sender_device=pc"><i class="fi fi-brands-tik-tok"></i>TikTok <span aria-hidden="true"></span></a>
+                            <a class="social-link" href="https://discord.gg/S7RE87NAX"><i class="fi fi-brands-discord"></i>Get more links<span aria-hidden="true"></span></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="page-section" id="games" hidden>
+                <div class="games-layout">
+                    <header class="games-header">
+                        <div>
+                            <h1>Games</h1>
+                        </div>
+                        <label class="game-search rose-glass">
+                            <span class="visually-hidden">Search games</span>
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input id="game-search" type="search" placeholder="Search games..." autocomplete="off" disabled>
+                        </label>
+                    </header>
+                    <div class="game-discovery-controls">
+                        <div class="game-filters" role="group" aria-label="Filter games">
+                            <button class="game-action game-filter" type="button" data-game-filter="all" aria-pressed="true" disabled>All games</button>
+                            <button class="game-action game-filter" type="button" data-game-filter="favorites" aria-pressed="false" disabled>Favorites</button>
+                            <button class="game-action game-filter" type="button" data-game-filter="recent" aria-pressed="false" disabled>Recently played</button>
+                        </div>
+                    </div>
+                    <p class="games-status" id="games-status" data-state="idle" role="status" aria-live="polite">Open Games to load the catalog.</p>
+                    <button class="game-action games-retry" id="games-retry" type="button" hidden>Retry loading games</button>
+                    <div class="game-player rose-glass" id="game-player" hidden>
+                        <div class="game-player-header">
+                            <h2 id="selected-game-name"></h2>
+                            <div class="game-player-actions">
+                                <button class="game-action" id="game-fullscreen" type="button">Fullscreen</button>
+                                <button class="game-action" id="game-close" type="button">Back to games</button>
+                            </div>
+                        </div>
+                        <iframe id="game-frame" title="Selected game" allow="autoplay; fullscreen; gamepad; clipboard-write; screen-wake-lock; accelerometer; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                    <div class="games-grid" id="games-grid"></div>
+                </div>
+            </section>
+            <section class="page-section" id="proxy" hidden>
+                <h1 class="visually-hidden">Proxy</h1>
+                <div class="proxy-stage rose-glass" id="proxy-stage">
+                    <div class="proxy-chrome rose-glass" id="proxy-chrome">
+                        <div class="proxy-controls" aria-label="Browser controls">
+                            <button class="proxy-button icon-button" id="proxy-home" type="button" aria-label="Go to Google home" title="Google home">
+                                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                            </button>
+                            <button class="proxy-button icon-button" id="proxy-back" type="button" aria-label="Go back" title="Back" disabled>
+                                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            </button>
+                            <button class="proxy-button icon-button" id="proxy-forward" type="button" aria-label="Go forward" title="Forward" disabled>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <button class="proxy-button icon-button" id="proxy-reload" type="button" aria-label="Reload page" title="Reload" disabled>
+                                <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <form class="proxy-toolbar" id="proxy-form">
+                            <label class="visually-hidden" for="proxy-url">Website or search</label>
+                            <input id="proxy-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="Search with Google or enter a website">
+                            <button class="proxy-button proxy-go" type="submit">Go</button>
+                        </form>
+                        <div class="proxy-actions">
+                            <details class="proxy-settings" id="proxy-settings">
+                                <summary class="proxy-button icon-button" aria-label="Proxy settings" title="Proxy settings">
+                                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                                </summary>
+                                <div class="proxy-settings-menu rose-glass">
+                                    <strong>Proxy settings</strong>
+                                    <label>
+                                        <input id="show-toolbar-setting" type="checkbox">
+                                        Keep toolbar visible in fullscreen
+                                    </label>
+                                    <p>Searches use Google</p>
+                                </div>
+                            </details>
+                            <button class="proxy-button icon-button" id="proxy-fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen">
+                                <span aria-hidden="true">⛶</span>
+                            </button>
+                        </div>
+                        <p class="proxy-status" id="proxy-status" role="status" aria-live="polite">Proxy loaded</p>
+                    </div>
+                    <button class="proxy-toolbar-reveal" id="proxy-toolbar-reveal" type="button" aria-label="Show browser toolbar" tabindex="-1">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <iframe class="proxy-frame" id="proxy-frame" title="Scramjet proxy browser" referrerpolicy="no-referrer"></iframe>
+                </div>
+            </section>
+            <section class="page-section media-page" id="music" hidden>
+                <h1>Music</h1>
+                <p>maybe v2 or v3</p>
+            </section>
+            <section class="page-section media-page" id="shows-tv" hidden>
+                <h1>Shows & TV</h1>
+                <div class="media-category-list" role="group" aria-label="Entertainment categories">
+                    <button class="game-action" type="button" data-media-url="https://hianime.ms/">Anime</button>
+                    <button class="game-action" type="button" data-media-url="https://shuttletv.online/">Movies</button>
+                </div>
+                <div class="media-viewer" id="media-viewer" hidden>
+                    <div class="media-viewer-header">
+                        <p class="media-viewer-status" id="media-viewer-status" role="status" aria-live="polite"></p>
+                        <button class="game-action media-back-button" id="media-back" type="button" aria-label="Back to categories" title="Back to categories">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <iframe class="media-frame" id="media-frame" title="Entertainment" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="no-referrer"></iframe>
+                </div>
+            </section>
+            <section class="page-section" id="settings" hidden>
+                <h1>Settings</h1>
+                <p>Choose the look you like best, more are otw!</p>
+                <fieldset class="theme-options rose-glass">
+                    <legend>Color theme</legend>
+                    <label class="theme-choice">
+                        <input type="radio" name="theme" value="velvet" checked>
+                        <span>Dark <small>Velvet</small></span>
+                    </label>
+                    <label class="theme-choice">
+                        <input type="radio" name="theme" value="light">
+                        <span>Light</span>
+                    </label>
+                    <label class="theme-choice">
+                        <input type="radio" name="theme" value="delphinium">
+                        <span>Delphinium <small>Deep blue</small></span>
+                    </label>
+                    <label class="theme-choice">
+                        <input type="radio" name="theme" value="aurora">
+                        <span>Aurora <small>Sea glass</small></span>
+                    </label>
+                    <label class="theme-choice">
+                        <input type="radio" name="theme" value="ember">
+                        <span>Ember <small>Warm amber</small></span>
+                    </label>
+                    <label class="theme-choice">
+                        <input type="radio" name="theme" value="nocturne">
+                        <span>Nocturne <small>Violet dusk</small></span>
+                    </label>
+                </fieldset>
+                <fieldset class="petal-options rose-glass">
+                    <legend>Falling rose petals</legend>
+                    <label for="petal-intensity">Intensity <output id="petal-intensity-value" for="petal-intensity">45%</output></label>
+                    <input id="petal-intensity" type="range" min="0" max="100" step="5" value="45">
+                    <p>Adjust the number of petals generated, Set to 0% to turn them off</p>
+                </fieldset>
+            </section>
+            <section class="page-section" id="login" hidden>
+                <h1>Login</h1>
+                <p>Sign-in is not available yet</p>
+            </section>
+            <section class="page-section" id="about" hidden>
+                <h1>Apps</h1>
+                <p class="sfs-intro">Launch emulators, code projects, and upload your own SWF files for playing on ruffle</p>
+                <article class="game-card ruffle-app">
+                    <div class="game-card-body">
+                        <h2>Ruffle Player</h2>
+                        <p>Load and play local Flash (SWF) files with the embedded Ruffle player.</p>
+                    </div>
+                    <iframe
+                        src="singlefiles/RufflePlayerSA-DualWasm.html"
+                        title="Ruffle Flash player"
+                        loading="lazy"
+                        allow="autoplay; fullscreen">
+                    </iframe>
+                </article>
+            </section>
+            <section class="page-section" id="sfs" hidden>
+                <h1>Singlefiles</h1>
+                <p class="sfs-intro">Play things like eaglercraft and other single file games here</p>
+            </section>
+            
+        </main>
+        <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
+        <div class="navigation-dock" id="navigation-dock">
+            <nav class="bottom-bar" id="main-navigation" aria-label="Main navigation">
+                <div class="bottom-bar-list">
+                    <a class="bottom-bar-link" href="#home" aria-label="Home" title="Home">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-house-chimney"></i></span><span class="nav-label">Home</span>
+                    </a>
+                    <a class="bottom-bar-link" href="#games" aria-label="Games" title="Games">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span><span class="nav-label">Games</span>
+                    </a>
+                    <a class="bottom-bar-link" href="#proxy" aria-label="Proxy" title="Proxy">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-network-wired"></i></span><span class="nav-label">Proxy</span>
+                    </a>
+                    <a class="bottom-bar-link" href="#music" aria-label="Music" title="Music">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span><span class="nav-label">Music</span>
+                    </a>
+                    <a class="bottom-bar-link" href="#shows-tv" aria-label="Shows &amp; TV" title="Shows &amp; TV">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-tv"></i></span><span class="nav-label">Shows &amp; TV</span>
+                    </a>
+                    <a class="bottom-bar-link" href="#settings" aria-label="Settings" title="Settings">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-gear"></i></span><span class="nav-label">Settings</span>
+                    </a>
+                    <a class="bottom-bar-link" href="#login" aria-label="Login" title="Login">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-circle-user"></i></span><span class="nav-label">Coming soon</span>
+                    </a>
+                    <a class="bottom-bar-link" href="#chat" aria-label="Chat" title="Chat">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-message"></i></span><span class="nav-label">Coming soon</span>
+                    </a>
+                    <a class="bottom-bar-link" href="#about" aria-label="Apps" title="Apps">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span><span class="nav-label">Apps</span>
+                    </a>
+                    <a class="bottom-bar-link" href="#sfs" aria-label="singlefiles" title="Singlefiles">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-file"></i></span><span class="nav-label">Singlefiles</span>
+                    </a>
+                </div>
+            </nav>
+            <button class="navigation-toggle" id="navigation-toggle" type="button" aria-label="Minimize navigation" aria-controls="main-navigation" aria-expanded="true" title="Minimize navigation">
+                <span class="navigation-toggle-icon navigation-toggle-minus" aria-hidden="true"><i class="fa-solid fa-minus"></i></span>
+                <span class="navigation-toggle-icon navigation-toggle-plus" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </button>
+        </div>
+    </div>
+</body>
+</html>

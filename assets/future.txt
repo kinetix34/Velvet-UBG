@@ -1,0 +1,20 @@
+<section class="page-section" id="chatDISABLED" hidden>
+                <h1>Chat</h1>
+                <p class="chat-intro">Join the public Velvet room. Display names are not verified, and messages are visible to everyone.</p>
+                <div class="chat-panel rose-glass">
+                    <p class="chat-status" id="chat-status" role="status" aria-live="polite">
+                        Chat is not connected yet. Set up Supabase to enable live messages.
+                    </p>
+                    <div class="chat-identity">
+                        <label for="chat-display-name">Display name</label>
+                        <input id="chat-display-name" class="chat-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Choose a name">
+                    </div>
+                    <ol class="chat-messages" id="chat-messages" aria-label="Chat messages" aria-live="polite" aria-relevant="additions"></ol>
+                    <form class="chat-composer" id="chat-form">
+                        <label class="visually-hidden" for="chat-message">Message</label>
+                        <textarea id="chat-message" class="chat-input" maxlength="500" rows="2" placeholder="Write a message…" disabled></textarea>
+                        <button class="chat-send-button" id="chat-send" type="submit" disabled>Send</button>
+                    </form>
+                    <p class="chat-note">Guest chat has no account verification or server-side rate limit. Add authentication and abuse controls before opening it to the public.</p>
+                </div>
+            </section>
