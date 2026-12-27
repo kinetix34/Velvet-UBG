@@ -19,7 +19,7 @@
         <main class="main-content" id="main-content">
             <section class="page-section home-page" id="home">
                 <div class="home-content">
-                    <p class="home-eyebrow">PUBLIC BETA 1</p>
+                    <p class="home-eyebrow">PUBLIC BETA 2</p>
                     <h1><span data-site-name data-petal-title>Velvet</span></h1>
                     <p class="home-description">new and upcoming ubg site?? 👀👀</p>
                     <form class="home-search rose-glass" id="home-search-form">
@@ -147,40 +147,83 @@
             </section>
             <section class="page-section" id="settings" hidden>
                 <h1>Settings</h1>
-                <p>Choose the look you like best, more are otw!</p>
-                <fieldset class="theme-options rose-glass">
-                    <legend>Color theme</legend>
-                    <label class="theme-choice">
-                        <input type="radio" name="theme" value="velvet" checked>
-                        <span>Dark <small>Velvet</small></span>
-                    </label>
-                    <label class="theme-choice">
-                        <input type="radio" name="theme" value="light">
-                        <span>Light</span>
-                    </label>
-                    <label class="theme-choice">
-                        <input type="radio" name="theme" value="delphinium">
-                        <span>Delphinium <small>Deep blue</small></span>
-                    </label>
-                    <label class="theme-choice">
-                        <input type="radio" name="theme" value="aurora">
-                        <span>Aurora <small>Sea glass</small></span>
-                    </label>
-                    <label class="theme-choice">
-                        <input type="radio" name="theme" value="ember">
-                        <span>Ember <small>Warm amber</small></span>
-                    </label>
-                    <label class="theme-choice">
-                        <input type="radio" name="theme" value="nocturne">
-                        <span>Nocturne <small>Violet dusk</small></span>
-                    </label>
-                </fieldset>
-                <fieldset class="petal-options rose-glass">
-                    <legend>Falling rose petals</legend>
-                    <label for="petal-intensity">Intensity <output id="petal-intensity-value" for="petal-intensity">45%</output></label>
-                    <input id="petal-intensity" type="range" min="0" max="100" step="5" value="45">
-                    <p>Adjust the number of petals generated, Set to 0% to turn them off</p>
-                </fieldset>
+                <p>Customize Velvet's look, background atmosphere, and feel.</p>
+                <div class="settings-grid">
+                    <div class="settings-group settings-group-wide">
+                        <h2 class="settings-group-title">Appearance</h2>
+                        <fieldset class="theme-options rose-glass">
+                            <legend>Color theme</legend>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="velvet" checked>
+                                <span>Dark <small>Velvet</small></span>
+                            </label>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="light">
+                                <span>Light</span>
+                            </label>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="delphinium">
+                                <span>Delphinium <small>Deep blue</small></span>
+                            </label>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="aurora">
+                                <span>Aurora <small>Sea glass</small></span>
+                            </label>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="ember">
+                                <span>Ember <small>Warm amber</small></span>
+                            </label>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="nocturne">
+                                <span>Nocturne <small>Violet dusk</small></span>
+                            </label>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="sakura">
+                                <span>Sakura <small>Soft blossom</small></span>
+                            </label>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="matcha">
+                                <span>Matcha <small>Mossy sage</small></span>
+                            </label>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="cyber">
+                                <span>Cyber <small>Neon cyan</small></span>
+                            </label>
+                            <label class="theme-choice">
+                                <input type="radio" name="theme" value="sunset">
+                                <span>Sunset <small>Coral twilight</small></span>
+                            </label>
+                        </fieldset>
+                    </div>
+                    <div class="settings-group">
+                        <h2 class="settings-group-title">Atmosphere</h2>
+                        <fieldset class="petal-options rose-glass ambient-options">
+                            <legend>Live background</legend>
+                            <div class="ambient-mode-row">
+                                <label for="ambient-bg-mode">Effect</label>
+                                <select id="ambient-bg-mode" class="ambient-select">
+                                    <option value="none">None</option>
+                                    <option value="petals">Falling petals</option>
+                                    <option value="rain" selected>Rain</option>
+                                    <option value="fireflies">Fireflies</option>
+                                    <option value="aurora">Aurora waves</option>
+                                </select>
+                            </div>
+                            <label for="ambient-bg-intensity">Intensity <output id="ambient-bg-intensity-value" for="ambient-bg-intensity">60%</output></label>
+                            <input id="ambient-bg-intensity" type="range" min="0" max="100" step="5" value="60">
+                            <p>Only one effect runs at a time. Pauses automatically when the tab is hidden.</p>
+                        </fieldset>
+                    </div>
+                    <div class="settings-group">
+                        <h2 class="settings-group-title">Motion</h2>
+                        <fieldset class="petal-options rose-glass jelly-options">
+                            <legend>Jelly physics</legend>
+                            <label for="jelly-intensity">Bounciness <output id="jelly-intensity-value" for="jelly-intensity">70%</output></label>
+                            <input id="jelly-intensity" type="range" min="0" max="100" step="5" value="70">
+                            <p>Tune how squishy and bouncy buttons, cards, and headings feel. Set to 0% for crisp motion.</p>
+                        </fieldset>
+                    </div>
+                </div>
             </section>
             <section class="page-section" id="login" hidden>
                 <h1>Login</h1>
@@ -208,6 +251,7 @@
             </section>
             
         </main>
+        <canvas class="ambient-bg" id="ambient-bg" aria-hidden="true"></canvas>
         <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
         <div class="navigation-dock" id="navigation-dock">
             <nav class="bottom-bar" id="main-navigation" aria-label="Main navigation">
