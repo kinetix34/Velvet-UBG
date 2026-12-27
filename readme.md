@@ -4,7 +4,7 @@ Firstly, I made velvet purely for the community, and no self profit will be gain
 ## what actually is it
 Velvet is a UBG (unblocked games) site with a few rough edges but overall stability with 200+ games, and those rough edges will be fixed in upcoming versions.
 ## Public Beta 2.1
-Made necessary render files
+wrong one 😭
 ### What changed?
 - Load optimization for games
 - Added some themes

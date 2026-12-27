@@ -1,0 +1,8 @@
+{
+  "name": "velvet-ubg",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p dist/chat && cp index.html sw.js dist/ && cp -R assets controller scramjet singlefiles dist/ && cp chat/chat-config.js dist/chat/"
+  }
+}
