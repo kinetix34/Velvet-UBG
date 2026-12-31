@@ -43,7 +43,7 @@ const chatSendButton = document.querySelector("#chat-send");
 const homeSearchForm = document.querySelector("#home-search-form");
 const homeSearchInput = document.querySelector("#home-search-input");
 const homeSearchHint = document.querySelector("#home-search-hint");
-const dockLists = [...document.querySelectorAll(".social-link-list, .bottom-bar-list")];
+const dockLists = [...document.querySelectorAll(".bottom-bar-list")];
 const mediaCategoryButtons = [...document.querySelectorAll("[data-media-url]")];
 const gamesSearch = document.querySelector("#game-search");
 const gamesGrid = document.querySelector("#games-grid");
@@ -55,7 +55,22 @@ const gameFrame = document.querySelector("#game-frame");
 const selectedGameName = document.querySelector("#selected-game-name");
 const gameFullscreenButton = document.querySelector("#game-fullscreen");
 const gameCloseButton = document.querySelector("#game-close");
-const hoverEffectSelector = ".rose-glass, .bottom-bar-link, .navigation-toggle, .social-link, .home-search button, .proxy-button, .game-play, .game-action, .game-favorite, .theme-choice";
+const dockPosButtons = [...document.querySelectorAll("[data-dock-pos]")];
+const welcomeOverlay = document.querySelector("#welcome-overlay");
+const welcomeSteps = [...document.querySelectorAll("[data-welcome-step]")];
+const welcomeDots = [...document.querySelectorAll("[data-welcome-dot]")];
+const welcomeBackButton = document.querySelector("#welcome-back");
+const welcomeNextButton = document.querySelector("#welcome-next");
+const welcomeSkipButton = document.querySelector("#welcome-skip");
+const welcomeReplayButton = document.querySelector("#replay-welcome");
+const welcomeScreenPreview = document.querySelector("#welcome-screen-preview");
+const welcomeThemeGrid = document.querySelector("#welcome-theme-grid");
+const welcomeAtmoButtons = [...document.querySelectorAll("[data-welcome-atmo]")];
+const welcomeBgIntensityInput = document.querySelector("#welcome-bg-intensity");
+const welcomeBgIntensityValue = document.querySelector("#welcome-bg-intensity-value");
+const welcomeJellyIntensityInput = document.querySelector("#welcome-jelly-intensity");
+const welcomeJellyIntensityValue = document.querySelector("#welcome-jelly-intensity-value");
+const hoverEffectSelector = ".rose-glass, .bottom-bar-link, .navigation-toggle, .home-search button, .proxy-button, .game-play, .game-action, .game-favorite, .theme-choice, .dock-pos-button, .welcome-atmo-button, .welcome-theme-button";
 const loadedScripts = new Map();
 const MAX_PETALS = 36;
 const MAX_PETALS_PER_BUTTON = 5;
@@ -63,6 +78,9 @@ const MAX_CHAT_MESSAGES = 100;
 const MAX_RECENT_GAMES = 8;
 const FAVORITE_GAMES_KEY = "velvet-favorite-games";
 const RECENT_GAMES_KEY = "velvet-recent-games";
+const DOCK_POSITION_KEY = "velvet-dock-position";
+const ONBOARDED_KEY = "velvet-onboarded";
+let currentWelcomeStep = 0;
 const SERAPH_BASE = "https://cdn.jsdelivr.net/gh/gmshelf/seraph";
 const rosePetals = [];
 const landedRosePetals = new Set();
@@ -148,6 +166,118 @@ function showCurrentPage() {
     }
 }
 
+function applyDockPosition(position, save = true) {
+    const allowedPositions = new Set(["top", "bottom", "left", "right"]);
+    const nextPosition = allowedPositions.has(position) ? position : "bottom";
+    navigationDock.dataset.dockPosition = nextPosition;
+    document.body.dataset.dockPosition = nextPosition;
+    navigationBar.style.removeProperty("--navigation-expanded-width");
+    navigationBar.style.removeProperty("--navigation-expanded-height");
+    dockPosButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.dockPos === nextPosition));
+    });
+    if (welcomeScreenPreview) {
+        welcomeScreenPreview.dataset.previewPos = nextPosition;
+    }
+    if (save) {
+        localStorage.setItem(DOCK_POSITION_KEY, nextPosition);
+    }
+}
+
+function buildWelcomeThemeButtons() {
+    if (!welcomeThemeGrid || welcomeThemeGrid.childElementCount > 0) {
+        return;
+    }
+    const swatches = {
+        velvet: "linear-gradient(135deg, #16070d 45%, #ff9db5 55%)",
+        light: "linear-gradient(135deg, #fff7f9 45%, #c1325b 55%)",
+        delphinium: "linear-gradient(135deg, #080f24 45%, #94b5ff 55%)",
+        aurora: "linear-gradient(135deg, #071a1a 45%, #76e6c6 55%)",
+        ember: "linear-gradient(135deg, #1b1008 45%, #ffc16b 55%)",
+        nocturne: "linear-gradient(135deg, #130b20 45%, #d1a2ff 55%)",
+        sakura: "linear-gradient(135deg, #fff3f6 45%, #e05780 55%)",
+        matcha: "linear-gradient(135deg, #0c1610 45%, #95d5a6 55%)",
+        cyber: "linear-gradient(135deg, #090d16 45%, #38f2ff 55%)",
+        sunset: "linear-gradient(135deg, #190a18 45%, #ff8a75 55%)"
+    };
+    themeChoices.forEach((input) => {
+        const label = input.closest(".theme-choice");
+        const title = label?.querySelector("strong")?.textContent || input.value;
+        const subtitle = label?.querySelector("small")?.textContent || "";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "welcome-theme-button";
+        button.dataset.welcomeTheme = input.value;
+        button.setAttribute("aria-pressed", String(input.checked));
+
+        const swatch = document.createElement("span");
+        swatch.className = "theme-swatch";
+        swatch.setAttribute("aria-hidden", "true");
+        if (swatches[input.value]) {
+            swatch.style.background = swatches[input.value];
+        }
+
+        const textWrap = document.createElement("span");
+        textWrap.className = "theme-label";
+        const strong = document.createElement("strong");
+        strong.textContent = title;
+        textWrap.append(strong);
+        if (subtitle) {
+            const small = document.createElement("small");
+            small.textContent = subtitle;
+            textWrap.append(small);
+        }
+
+        button.append(swatch, textWrap);
+        button.addEventListener("click", () => {
+            input.checked = true;
+            applyTheme(input.value);
+        });
+        welcomeThemeGrid.append(button);
+    });
+}
+
+function setWelcomeStep(step) {
+    currentWelcomeStep = Math.max(0, Math.min(welcomeSteps.length - 1, step));
+    welcomeSteps.forEach((panel, index) => {
+        panel.hidden = index !== currentWelcomeStep;
+        panel.classList.toggle("is-active", index === currentWelcomeStep);
+    });
+    welcomeDots.forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === currentWelcomeStep);
+    });
+    if (welcomeBackButton) {
+        welcomeBackButton.hidden = currentWelcomeStep === 0;
+    }
+    if (welcomeNextButton) {
+        if (currentWelcomeStep === 0) {
+            welcomeNextButton.textContent = "Get started";
+        } else if (currentWelcomeStep === welcomeSteps.length - 1) {
+            welcomeNextButton.textContent = "Finish";
+        } else {
+            welcomeNextButton.textContent = "Next";
+        }
+    }
+}
+
+function openWelcomeModal() {
+    if (!welcomeOverlay) {
+        return;
+    }
+    buildWelcomeThemeButtons();
+    setWelcomeStep(0);
+    welcomeOverlay.hidden = false;
+    welcomeNextButton?.focus();
+}
+
+function closeWelcomeModal() {
+    if (!welcomeOverlay) {
+        return;
+    }
+    welcomeOverlay.hidden = true;
+    localStorage.setItem(ONBOARDED_KEY, "true");
+}
+
 function applyTheme(theme) {
     document.body.dataset.theme = theme;
     const siteName = theme === "delphinium" ? "Delphinium" : "Velvet";
@@ -157,6 +287,9 @@ function applyTheme(theme) {
     });
     siteInitialElements.forEach((element) => {
         element.textContent = siteName[0];
+    });
+    document.querySelectorAll("[data-welcome-theme]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.welcomeTheme === theme));
     });
     wrapHomeTitleLetters();
     refreshAmbientBgColors();
@@ -439,6 +572,9 @@ function positionLandedPetal(petal, fallingPetal = petal) {
 function restartRosePetal(petal) {
     petalLayer.append(petal);
     petal.classList.remove("is-landed", "is-falling");
+    petal.style.translate = "";
+    delete petal.dataset.driftX;
+    delete petal.dataset.driftY;
     positionFallingPetal(petal);
     petal.dataset.state = "falling";
     petal.hidden = true;
@@ -1196,8 +1332,14 @@ mediaBackButton.addEventListener("click", () => {
     mainContent.classList.remove("media-viewer-mode");
 });
 navigationToggle.addEventListener("click", () => {
+    const isVertical = navigationDock.dataset.dockPosition === "left" || navigationDock.dataset.dockPosition === "right";
     if (!navigationDock.classList.contains("is-minimized")) {
-        navigationBar.style.setProperty("--navigation-expanded-width", `${navigationBar.getBoundingClientRect().width}px`);
+        const rect = navigationBar.getBoundingClientRect();
+        if (isVertical) {
+            navigationBar.style.setProperty("--navigation-expanded-height", `${rect.height}px`);
+        } else {
+            navigationBar.style.setProperty("--navigation-expanded-width", `${rect.width}px`);
+        }
     }
     const minimized = navigationDock.classList.toggle("is-minimized");
     const label = minimized ? "Expand navigation" : "Minimize navigation";
@@ -1206,10 +1348,33 @@ navigationToggle.addEventListener("click", () => {
     navigationToggle.title = label;
 });
 navigationBar.addEventListener("transitionend", (event) => {
-    if (event.propertyName === "width" && !navigationDock.classList.contains("is-minimized")) {
+    if ((event.propertyName === "width" || event.propertyName === "height") && !navigationDock.classList.contains("is-minimized")) {
         navigationBar.style.removeProperty("--navigation-expanded-width");
+        navigationBar.style.removeProperty("--navigation-expanded-height");
     }
 });
+dockPosButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        applyDockPosition(button.dataset.dockPos);
+    });
+});
+welcomeAtmoButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        updateAmbientBg(button.dataset.welcomeAtmo, ambientBgIntensity);
+    });
+});
+welcomeBackButton?.addEventListener("click", () => {
+    setWelcomeStep(currentWelcomeStep - 1);
+});
+welcomeNextButton?.addEventListener("click", () => {
+    if (currentWelcomeStep >= welcomeSteps.length - 1) {
+        closeWelcomeModal();
+    } else {
+        setWelcomeStep(currentWelcomeStep + 1);
+    }
+});
+welcomeSkipButton?.addEventListener("click", closeWelcomeModal);
+welcomeReplayButton?.addEventListener("click", openWelcomeModal);
 homeSearchForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const query = homeSearchInput.value.trim();
@@ -1273,10 +1438,19 @@ function updateJellyIntensity(value, save = true) {
     const rootStyle = document.documentElement.style;
     if (jellyIntensityInput) {
         jellyIntensityInput.value = String(intensity);
+        jellyIntensityInput.style.setProperty("--slider-progress", `${intensity}%`);
     }
     if (jellyIntensityValue) {
         jellyIntensityValue.value = `${intensity}%`;
         jellyIntensityValue.textContent = `${intensity}%`;
+    }
+    if (welcomeJellyIntensityInput) {
+        welcomeJellyIntensityInput.value = String(intensity);
+        welcomeJellyIntensityInput.style.setProperty("--slider-progress", `${intensity}%`);
+    }
+    if (welcomeJellyIntensityValue) {
+        welcomeJellyIntensityValue.value = `${intensity}%`;
+        welcomeJellyIntensityValue.textContent = `${intensity}%`;
     }
 
     document.body.dataset.jelly = intensity === 0 ? "off" : "on";
@@ -1295,7 +1469,7 @@ function updateJellyIntensity(value, save = true) {
     }
 }
 
-const jellyPopSelector = ".game-card, .game-play, .game-action, .game-favorite, .bottom-bar-link, .navigation-toggle, .social-link, .home-search button, .proxy-button, .theme-choice, .chat-send-button, .petal-options input";
+const jellyPopSelector = ".game-card, .game-play, .game-action, .game-favorite, .bottom-bar-link, .navigation-toggle, .social-link, .home-search button, .proxy-button, .theme-choice, .chat-send-button, .dock-pos-button, .welcome-replay-button, .welcome-atmo-button, .welcome-theme-button, .welcome-primary, .welcome-secondary";
 
 function triggerJellyPop(element) {
     if (!element || document.body.dataset.jelly === "off") {
@@ -1317,7 +1491,7 @@ function triggerJellyPop(element) {
     }
 }
 
-// Lightweight live canvas background (Rain, Fireflies, Aurora waves)
+// Lightweight live canvas background (Rain, Rain & Trees, Fireflies, Aurora waves)
 const ambientBgCtx = ambientBgCanvas?.getContext("2d", { alpha: true }) || null;
 let ambientBgMode = "rain";
 let ambientBgIntensity = 60;
@@ -1327,15 +1501,85 @@ let ambientBgHeight = 0;
 let ambientBgDpr = 1;
 let ambientBgAccent = "#ff9db5";
 let ambientBgAccentDark = "#a92d4e";
+let ambientBgBackground = "#16070d";
+let ambientBgPanel = "#260d17";
+let ambientBgIsLight = false;
 let ambientBgParticles = [];
 let ambientBgRipples = [];
+let ambientBgTrees = [];
 let ambientBgTime = 0;
 let ambientBgLastTime = 0;
+let ambientBgWind = 0.22;
+let ambientBgThunder = 0;
+let ambientBgThunderNext = 5 + Math.random() * 7;
+let ambientBgThunderFollowup = 0;
+let ambientBgThunderBolt = null;
+const ambientCursor = {
+    x: -9999,
+    y: -9999,
+    vx: 0,
+    vy: 0,
+    lastX: null,
+    lastY: null,
+    lastTime: 0,
+    active: false,
+    auroraX: 0,
+    auroraY: 0
+};
 
-function refreshAmbientBgColors() {
+function parseHexColor(color) {
+    const hex = color.trim().replace("#", "");
+    if (hex.length === 3) {
+        return [
+            parseInt(hex[0] + hex[0], 16),
+            parseInt(hex[1] + hex[1], 16),
+            parseInt(hex[2] + hex[2], 16)
+        ];
+    }
+    if (hex.length >= 6) {
+        return [
+            parseInt(hex.slice(0, 2), 16),
+            parseInt(hex.slice(2, 4), 16),
+            parseInt(hex.slice(4, 6), 16)
+        ];
+    }
+    return [22, 7, 13];
+}
+
+function mixRgb(a, b, t) {
+    return [
+        Math.round(a[0] + (b[0] - a[0]) * t),
+        Math.round(a[1] + (b[1] - a[1]) * t),
+        Math.round(a[2] + (b[2] - a[2]) * t)
+    ];
+}
+
+function rgbString(rgb, alpha = 1) {
+    return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
+}
+
+function createSeededRandom(seed) {
+    let state = seed >>> 0;
+    return () => {
+        state = (state + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function refreshAmbientBgColors(rebakeTrees = true) {
     const styles = getComputedStyle(document.body);
     ambientBgAccent = styles.getPropertyValue("--accent").trim() || "#ff9db5";
     ambientBgAccentDark = styles.getPropertyValue("--accent-dark").trim() || "#a92d4e";
+    ambientBgBackground = styles.getPropertyValue("--background").trim() || "#16070d";
+    ambientBgPanel = styles.getPropertyValue("--panel").trim() || "#260d17";
+    const bgRgb = parseHexColor(ambientBgBackground);
+    const luminance = (0.2126 * bgRgb[0] + 0.7152 * bgRgb[1] + 0.0722 * bgRgb[2]) / 255;
+    ambientBgIsLight = luminance > 0.52;
+    if (rebakeTrees && ambientBgMode === "rain-trees" && ambientBgWidth > 0 && ambientBgHeight > 0) {
+        seedAmbientBgTrees();
+    }
 }
 
 function resizeAmbientBg() {
@@ -1351,18 +1595,579 @@ function resizeAmbientBg() {
     seedAmbientBgParticles();
 }
 
+function getTreePalette() {
+    const bg = parseHexColor(ambientBgBackground);
+    const panel = parseHexColor(ambientBgPanel);
+    const accent = parseHexColor(ambientBgAccent);
+    const accentDark = parseHexColor(ambientBgAccentDark);
+    if (ambientBgIsLight) {
+        return {
+            barkDeep: rgbString(mixRgb(accentDark, [28, 18, 28], 0.55), 0.72),
+            barkMid: rgbString(mixRgb(accentDark, [48, 32, 46], 0.35), 0.62),
+            barkRim: rgbString(accent, 0.24),
+            leafBack: rgbString(mixRgb(accentDark, bg, 0.32), 0.36),
+            leafMid: rgbString(mixRgb(accentDark, [36, 22, 34], 0.38), 0.46),
+            leafFront: rgbString(mixRgb(accentDark, [20, 12, 22], 0.55), 0.52),
+            leafRim: rgbString(accent, 0.32)
+        };
+    }
+    return {
+        barkDeep: rgbString(mixRgb(bg, [5, 3, 6], 0.45), 0.92),
+        barkMid: rgbString(mixRgb(panel, accentDark, 0.22), 0.78),
+        barkRim: rgbString(accent, 0.22),
+        leafBack: rgbString(mixRgb(bg, accentDark, 0.32), 0.52),
+        leafMid: rgbString(mixRgb(bg, accentDark, 0.16), 0.68),
+        leafFront: rgbString(mixRgb(bg, [4, 2, 5], 0.5), 0.78),
+        leafRim: rgbString(accent, 0.22)
+    };
+}
+
+function traceTaperedBranch(ctx, pts, rStart, rEnd) {
+    const leftSide = [];
+    const rightSide = [];
+    const count = pts.length;
+    for (let i = 0; i < count; i += 1) {
+        const prev = pts[Math.max(0, i - 1)];
+        const next = pts[Math.min(count - 1, i + 1)];
+        const dx = next.x - prev.x;
+        const dy = next.y - prev.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const t = i / Math.max(count - 1, 1);
+        const radius = rStart + (rEnd - rStart) * Math.pow(t, 0.85);
+        leftSide.push({ x: pts[i].x + nx * radius, y: pts[i].y + ny * radius });
+        rightSide.push({ x: pts[i].x - nx * radius, y: pts[i].y - ny * radius });
+    }
+    ctx.beginPath();
+    ctx.moveTo(leftSide[0].x, leftSide[0].y);
+    for (let i = 1; i < leftSide.length; i += 1) {
+        const prev = leftSide[i - 1];
+        const cur = leftSide[i];
+        ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + cur.x) * 0.5, (prev.y + cur.y) * 0.5);
+    }
+    const lastL = leftSide[leftSide.length - 1];
+    ctx.lineTo(lastL.x, lastL.y);
+    for (let i = rightSide.length - 1; i >= 0; i -= 1) {
+        const cur = rightSide[i];
+        const next = rightSide[Math.max(0, i - 1)];
+        ctx.quadraticCurveTo(cur.x, cur.y, (cur.x + next.x) * 0.5, (cur.y + next.y) * 0.5);
+    }
+    ctx.closePath();
+}
+
+function sampleCurveBranch(x0, y0, x1, y1, angle, length, curve, rand, steps = 8) {
+    const pts = [{ x: x0, y: y0 }];
+    let cx = x0;
+    let cy = y0;
+    let a = angle;
+    const stepLen = length / steps;
+    for (let i = 1; i <= steps; i += 1) {
+        const t = i / steps;
+        a += curve * (0.4 + t * 0.9) + (rand() - 0.5) * 0.14;
+        cx += Math.cos(a) * stepLen;
+        cy += Math.sin(a) * stepLen;
+        if (i === steps && x1 !== null && y1 !== null) {
+            pts.push({ x: (cx + x1) * 0.5, y: (cy + y1) * 0.5 });
+        } else {
+            pts.push({ x: cx, y: cy });
+        }
+    }
+    return { pts, endAngle: a };
+}
+
+function paintLeafCluster(ctx, x, y, rx, ry, density, dir, palette, rand) {
+    const layers = [
+        { color: palette.leafBack, scale: 1.15, count: Math.round(density * 0.55), offsetY: -ry * 0.12 },
+        { color: palette.leafMid, scale: 1.0, count: Math.round(density * 0.75), offsetY: 0 },
+        { color: palette.leafFront, scale: 0.78, count: Math.round(density * 0.55), offsetY: ry * 0.14 }
+    ];
+    layers.forEach((layer) => {
+        ctx.fillStyle = layer.color;
+        for (let i = 0; i < layer.count; i += 1) {
+            const ang = rand() * Math.PI * 2;
+            const dist = Math.pow(rand(), 0.62);
+            const lx = x + Math.cos(ang) * rx * dist * layer.scale;
+            const ly = y + layer.offsetY + Math.sin(ang) * ry * dist * layer.scale;
+            const leafLen = (7 + rand() * 14) * (0.72 + (1 - dist) * 0.48);
+            const leafWid = leafLen * (0.38 + rand() * 0.24);
+            const rot = Math.atan2(ly - y, lx - x) + (rand() - 0.5) * 1.4;
+            ctx.beginPath();
+            ctx.ellipse(lx, ly, leafLen, leafWid, rot, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    });
+
+    // Subtle rain-lit leaf highlights facing the open center sky
+    ctx.fillStyle = palette.leafRim;
+    const rimCount = Math.max(6, Math.round(density * 0.22));
+    for (let i = 0; i < rimCount; i += 1) {
+        const ang = (dir === 1 ? -0.9 : Math.PI - 0.9) + (rand() - 0.5) * 1.9;
+        const dist = 0.38 + rand() * 0.52;
+        const lx = x + Math.cos(ang) * rx * dist;
+        const ly = y - ry * 0.18 + Math.sin(ang) * ry * dist * 0.7;
+        const leafLen = 6 + rand() * 9;
+        ctx.beginPath();
+        ctx.ellipse(lx, ly, leafLen, leafLen * 0.34, ang + 0.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawBarkAndBranch(ctx, pts, rStart, rEnd, dir, palette, rand, addRidges = false) {
+    traceTaperedBranch(ctx, pts, rStart, rEnd);
+    ctx.fillStyle = palette.barkDeep;
+    ctx.fill();
+
+    // Subtle inner sky-facing rim highlight
+    ctx.strokeStyle = palette.barkRim;
+    ctx.lineWidth = Math.max(0.8, rStart * 0.08);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i += 1) {
+        const t = i / Math.max(pts.length - 1, 1);
+        const r = (rStart + (rEnd - rStart) * t) * 0.86;
+        const px = pts[i].x + dir * r;
+        const py = pts[i].y - r * 0.22;
+        if (i === 0) {
+            ctx.moveTo(px, py);
+        } else {
+            ctx.lineTo(px, py);
+        }
+    }
+    ctx.stroke();
+
+    // Subtle curved bark grain ridges on the heavy main trunk
+    if (addRidges) {
+        ctx.strokeStyle = palette.barkMid;
+        ctx.lineCap = "round";
+        for (let r = 0; r < 6; r += 1) {
+            const offset = -0.68 + r * 0.27;
+            ctx.lineWidth = Math.max(1, rStart * (0.04 + rand() * 0.04));
+            ctx.beginPath();
+            for (let i = 0; i < pts.length; i += 1) {
+                const t = i / Math.max(pts.length - 1, 1);
+                const rad = rStart + (rEnd - rStart) * Math.pow(t, 0.85);
+                const px = pts[i].x + offset * rad + Math.sin(t * 7 + r) * 3;
+                const py = pts[i].y;
+                if (i === 0) {
+                    ctx.moveTo(px, py);
+                } else {
+                    ctx.lineTo(px, py);
+                }
+            }
+            ctx.stroke();
+        }
+    }
+}
+
+function buildBigTree(side, palette) {
+    const W = ambientBgWidth;
+    const H = ambientBgHeight;
+    const dpr = ambientBgDpr;
+    const dir = side === "left" ? 1 : -1;
+    const rand = createSeededRandom(side === "left" ? 419283 : 982731);
+    const scale = Math.max(0.65, Math.min(1.22, Math.min(W, H * 1.38) / 900));
+
+    // Anchor off-edge slightly so each tree looks massive & natural
+    const baseX = side === "left" ? Math.max(-20, W * 0.02 - 10) : Math.min(W + 20, W * 0.98 + 10);
+    const baseY = H + 28;
+    const trunkH = H * (0.86 + rand() * 0.08);
+    const trunkR = 64 * scale;
+
+    const trunkCanvas = document.createElement("canvas");
+    trunkCanvas.width = Math.max(1, Math.round(W * dpr));
+    trunkCanvas.height = Math.max(1, Math.round(H * dpr));
+    const tCtx = trunkCanvas.getContext("2d");
+    tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Sweeping curved main trunk reaching upward and gently inward
+    const trunkPts = [];
+    const steps = 12;
+    for (let i = 0; i <= steps; i += 1) {
+        const t = i / steps;
+        const lean = dir * (Math.pow(t, 1.35) * W * 0.068 + Math.sin(t * Math.PI * 1.3) * 14 * scale);
+        trunkPts.push({
+            x: baseX + lean,
+            y: baseY - t * trunkH
+        });
+    }
+
+    // Root flares gripping the bottom edge
+    for (let f = 0; f < 4; f += 1) {
+        const angle = (f - 1.2) * 0.34 + (dir === 1 ? 0.3 : Math.PI - 0.3);
+        const rootPts = [
+            { x: baseX + Math.cos(angle) * trunkR * 0.1, y: baseY - trunkH * (0.1 + rand() * 0.08) },
+            { x: baseX + Math.cos(angle) * trunkR * 0.72, y: baseY - trunkH * 0.03 },
+            { x: baseX + Math.cos(angle) * trunkR * (1.45 + rand() * 0.65), y: baseY + 12 }
+        ];
+        drawBarkAndBranch(tCtx, rootPts, trunkR * 0.36, trunkR * 0.08, dir, palette, rand);
+    }
+
+    drawBarkAndBranch(tCtx, trunkPts, trunkR, trunkR * 0.24, dir, palette, rand, true);
+
+    // Articulated swaying bough groups anchored along the trunk
+    const boughs = [];
+    const limbSpecs = [
+        { t: 0.34, angle: dir === 1 ? -0.34 : Math.PI + 0.34, len: 230, r: 22, curve: -dir * 0.06, droop: 0.14, flex: 0.032 },
+        { t: 0.50, angle: dir === 1 ? -0.42 : Math.PI + 0.42, len: 310, r: 26, curve: dir * 0.05, droop: 0.16, flex: 0.038 },
+        { t: 0.66, angle: dir === 1 ? -0.28 : Math.PI + 0.28, len: 350, r: 24, curve: dir * 0.08, droop: 0.18, flex: 0.044 },
+        { t: 0.80, angle: dir === 1 ? -0.52 : Math.PI + 0.52, len: 300, r: 20, curve: dir * 0.09, droop: 0.14, flex: 0.05 },
+        { t: 0.94, angle: dir === 1 ? -0.78 : Math.PI + 0.78, len: 240, r: 16, curve: dir * 0.11, droop: 0.1, flex: 0.055 }
+    ];
+
+    // Allocate a compact offscreen canvas weighted toward the inward growth direction
+    const treeDpr = 1;
+    limbSpecs.forEach((spec, index) => {
+        const idx = Math.min(trunkPts.length - 1, Math.round(spec.t * (trunkPts.length - 1)));
+        const pivot = trunkPts[idx];
+        const boughLen = spec.len * scale * (0.9 + rand() * 0.2);
+
+        const margin = Math.round(boughLen * 0.55);
+        const reachX = Math.round(boughLen * 1.38);
+        const width = reachX + margin;
+        const height = Math.round(boughLen * 1.58);
+        const originX = dir === 1 ? margin : reachX;
+        const originY = Math.round(boughLen * 1.16);
+        const bCanvas = document.createElement("canvas");
+        bCanvas.width = Math.max(120, width * treeDpr);
+        bCanvas.height = Math.max(120, height * treeDpr);
+        const bCtx = bCanvas.getContext("2d");
+        bCtx.setTransform(treeDpr, 0, 0, treeDpr, 0, 0);
+        bCtx.translate(originX, originY);
+
+        // Primary arching limb
+        const primary = sampleCurveBranch(0, 0, null, null, spec.angle, boughLen, spec.curve, rand, 9);
+        drawBarkAndBranch(bCtx, primary.pts, spec.r * scale, Math.max(3, spec.r * 0.22 * scale), dir, palette, rand);
+
+        // Secondary & weeping tertiary twigs
+        const foliageSpots = [];
+        for (let i = 2; i < primary.pts.length; i += 1) {
+            const p = primary.pts[i];
+            const ratio = i / (primary.pts.length - 1);
+            const subCount = i === primary.pts.length - 1 ? 2 : (rand() < 0.72 ? 1 : 0);
+            for (let s = 0; s < subCount; s += 1) {
+                const branchDir = s === 0 ? (rand() < 0.5 ? -1 : 1) : -1;
+                const subAngle = primary.endAngle + branchDir * (0.4 + rand() * 0.52);
+                const subLen = boughLen * (0.28 + rand() * 0.26) * (0.7 + ratio * 0.4);
+                const sub = sampleCurveBranch(p.x, p.y, null, null, subAngle, subLen, dir * (rand() - 0.35) * 0.09, rand, 6);
+                const subR = Math.max(2.2, spec.r * (0.48 - ratio * 0.2) * scale);
+                drawBarkAndBranch(bCtx, sub.pts, subR, Math.max(1.2, subR * 0.22), dir, palette, rand);
+
+                // Delicate weeping twig hanging slightly down from the tip
+                const tip = sub.pts[sub.pts.length - 1];
+                const twigLen = (34 + rand() * 44) * scale;
+                bCtx.strokeStyle = palette.barkDeep;
+                bCtx.lineWidth = Math.max(1, 1.5 * scale);
+                bCtx.beginPath();
+                bCtx.moveTo(tip.x, tip.y);
+                bCtx.quadraticCurveTo(
+                    tip.x + dir * (10 + rand() * 14) * scale,
+                    tip.y + twigLen * 0.55,
+                    tip.x + dir * (18 + rand() * 20) * scale,
+                    tip.y + twigLen
+                );
+                bCtx.stroke();
+
+                foliageSpots.push({
+                    x: tip.x,
+                    y: tip.y,
+                    rx: (48 + rand() * 46) * scale,
+                    ry: (32 + rand() * 34) * scale,
+                    density: Math.round(38 + rand() * 24)
+                });
+            }
+        }
+
+        // Crown puff along the tip of the main limb
+        const limbTip = primary.pts[primary.pts.length - 1];
+        foliageSpots.push({
+            x: limbTip.x,
+            y: limbTip.y,
+            rx: (68 + rand() * 42) * scale,
+            ry: (44 + rand() * 32) * scale,
+            density: 58
+        });
+
+        // Paint lush multi-layered leaf sprays onto the bough canvas
+        foliageSpots.forEach((spot) => {
+            paintLeafCluster(bCtx, spot.x, spot.y, spot.rx, spot.ry, spot.density, dir, palette, rand);
+        });
+
+        boughs.push({
+            canvas: bCanvas,
+            pivotX: pivot.x,
+            pivotY: pivot.y,
+            originX,
+            originY,
+            width,
+            height,
+            flex: spec.flex,
+            speed: 0.72 + rand() * 0.45,
+            phase: index * 1.15 + rand() * 1.4,
+            tipOffsetX: Math.cos(spec.angle) * boughLen * 0.65,
+            tipOffsetY: Math.sin(spec.angle) * boughLen * 0.65,
+            cursorAngle: 0
+        });
+    });
+
+    // Subtle secondary crown canopy peeking right off the top outer corner
+    paintLeafCluster(
+        tCtx,
+        side === "left" ? 36 * scale : W - 36 * scale,
+        Math.max(10, H * 0.08),
+        130 * scale,
+        92 * scale,
+        92,
+        dir,
+        palette,
+        rand
+    );
+
+    return {
+        side,
+        dir,
+        trunkCanvas,
+        boughs
+    };
+}
+
+function seedAmbientBgTrees() {
+    if (ambientBgWidth <= 0 || ambientBgHeight <= 0) {
+        ambientBgTrees = [];
+        return;
+    }
+    const palette = getTreePalette();
+    ambientBgTrees = [
+        buildBigTree("left", palette),
+        buildBigTree("right", palette)
+    ];
+}
+
+function spawnThunderBolt() {
+    const startX = ambientBgWidth * (0.2 + Math.random() * 0.6);
+    const endY = ambientBgHeight * (0.48 + Math.random() * 0.28);
+    const segments = 9 + Math.floor(Math.random() * 5);
+    const points = [{ x: startX, y: -10 }];
+    const forks = [];
+    let x = startX;
+    let y = -10;
+    const stepY = endY / segments;
+    for (let i = 1; i <= segments; i += 1) {
+        x += (Math.random() - 0.5) * 72;
+        y += stepY * (0.75 + Math.random() * 0.5);
+        points.push({ x, y });
+        if (i >= 2 && i <= segments - 2 && forks.length < 2 && Math.random() < 0.36) {
+            const forkPts = [{ x, y }];
+            let fx = x;
+            let fy = y;
+            const forkDir = Math.random() < 0.5 ? -1 : 1;
+            for (let f = 0; f < 4; f += 1) {
+                fx += forkDir * (14 + Math.random() * 28);
+                fy += 24 + Math.random() * 34;
+                forkPts.push({ x: fx, y: fy });
+            }
+            forks.push(forkPts);
+        }
+    }
+    return { points, forks };
+}
+
+function updateAndDrawThunder(dt, strength) {
+    ambientBgThunderNext -= dt;
+    if (ambientBgThunderFollowup > 0) {
+        ambientBgThunderFollowup -= dt;
+        if (ambientBgThunderFollowup <= 0) {
+            ambientBgThunder = Math.max(ambientBgThunder, 0.35 + Math.random() * 0.38);
+        }
+    } else if (ambientBgThunderNext <= 0) {
+        ambientBgThunder = 0.58 + Math.random() * 0.42;
+        ambientBgThunderBolt = spawnThunderBolt();
+        if (Math.random() < 0.48) {
+            ambientBgThunderFollowup = 0.13 + Math.random() * 0.1;
+        }
+        ambientBgThunderNext = 7.5 + Math.random() * 11;
+    }
+
+    if (ambientBgThunder <= 0.004) {
+        ambientBgThunder = 0;
+        ambientBgThunderBolt = null;
+        return;
+    }
+
+    const flash = ambientBgThunder;
+    const flashOpacity = (0.09 + strength * 0.08) * flash;
+
+    // Transparent sheet-lightning wash across the upper sky
+    const flashGrad = ambientBgCtx.createLinearGradient(0, 0, 0, ambientBgHeight * 0.85);
+    flashGrad.addColorStop(0, ambientBgIsLight ? "#ffffff" : ambientBgAccent);
+    flashGrad.addColorStop(0.55, ambientBgAccent);
+    flashGrad.addColorStop(1, "transparent");
+    ambientBgCtx.fillStyle = flashGrad;
+    ambientBgCtx.globalAlpha = flashOpacity;
+    ambientBgCtx.fillRect(0, 0, ambientBgWidth, ambientBgHeight);
+
+    // Translucent distant jagged bolt
+    if (ambientBgThunderBolt) {
+        const drawPath = (pts) => {
+            ambientBgCtx.beginPath();
+            ambientBgCtx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 1; i < pts.length; i += 1) {
+                ambientBgCtx.lineTo(pts[i].x, pts[i].y);
+            }
+            ambientBgCtx.stroke();
+        };
+
+        ambientBgCtx.lineCap = "round";
+        ambientBgCtx.lineJoin = "round";
+        ambientBgCtx.strokeStyle = ambientBgAccent;
+        ambientBgCtx.lineWidth = 7;
+        ambientBgCtx.globalAlpha = flash * 0.11;
+        drawPath(ambientBgThunderBolt.points);
+
+        ambientBgCtx.strokeStyle = ambientBgIsLight ? ambientBgAccentDark : "#ffffff";
+        ambientBgCtx.lineWidth = 1.6;
+        ambientBgCtx.globalAlpha = flash * 0.28;
+        drawPath(ambientBgThunderBolt.points);
+
+        ambientBgCtx.lineWidth = 1;
+        ambientBgCtx.globalAlpha = flash * 0.18;
+        ambientBgThunderBolt.forks.forEach(drawPath);
+    }
+
+    ambientBgThunder = Math.max(0, ambientBgThunder - dt * 2.05);
+}
+
+function drawRainDropsAndRipples(dt, strength, layerFilter = null) {
+    // Variable wind pushes rain faster and steeper during gusts
+    const speedMult = 0.82 + ambientBgWind * 0.95;
+    const slant = 0.08 + ambientBgWind * 0.36;
+    const lenMult = 0.85 + ambientBgWind * 0.72;
+    const cursorSpeed = Math.hypot(ambientCursor.vx, ambientCursor.vy);
+    const umbrellaRadius = 112;
+
+    if ((layerFilter === null || layerFilter === 1) && ambientCursor.active) {
+        // Subtle air-pocket halo where the cursor parts the rain
+        const haloGrad = ambientBgCtx.createRadialGradient(
+            ambientCursor.x, ambientCursor.y, 4,
+            ambientCursor.x, ambientCursor.y, umbrellaRadius
+        );
+        haloGrad.addColorStop(0, ambientBgAccent);
+        haloGrad.addColorStop(1, "transparent");
+        ambientBgCtx.fillStyle = haloGrad;
+        ambientBgCtx.globalAlpha = (0.032 + Math.min(cursorSpeed / 2200, 0.04)) * strength;
+        ambientBgCtx.beginPath();
+        ambientBgCtx.arc(ambientCursor.x, ambientCursor.y, umbrellaRadius, 0, Math.PI * 2);
+        ambientBgCtx.fill();
+
+        // Moving quickly through rain kicks off tiny splash ripples along the cursor
+        if (cursorSpeed > 320 && ambientBgRipples.length < 28 && Math.random() < Math.min(0.45, cursorSpeed / 1600)) {
+            ambientBgRipples.push({
+                x: ambientCursor.x + (Math.random() - 0.5) * 34,
+                y: ambientCursor.y + (Math.random() - 0.5) * 26,
+                r: 1.5,
+                maxR: 10 + Math.random() * 14,
+                alpha: 0.24 * strength
+            });
+        }
+    }
+
+    ambientBgCtx.strokeStyle = ambientBgAccent;
+    ambientBgCtx.lineWidth = layerFilter === 0 ? 0.9 : 1.15;
+    ambientBgCtx.lineCap = "round";
+    for (let i = 0; i < ambientBgParticles.length; i += 1) {
+        const drop = ambientBgParticles[i];
+        if (layerFilter !== null && drop.layer !== layerFilter) {
+            continue;
+        }
+        const vSpeed = drop.speed * speedMult;
+        const streakLen = drop.len * lenMult;
+        drop.y += vSpeed * dt;
+        drop.x += vSpeed * slant * dt;
+
+        // Cursor parts raindrops smoothly around an invisible umbrella
+        if (ambientCursor.active) {
+            const dx = drop.x - ambientCursor.x;
+            const dy = drop.y - ambientCursor.y;
+            const dist = Math.hypot(dx, dy);
+            const radius = layerFilter === 0 ? umbrellaRadius * 0.72 : umbrellaRadius;
+            if (dist < radius && dist > 1) {
+                const force = Math.pow(1 - dist / radius, 1.5);
+                const pushDir = dx >= 0 ? 1 : -1;
+                drop.x += (pushDir * 240 + ambientCursor.vx * 0.26) * force * dt;
+                drop.y += ambientCursor.vy * 0.1 * force * dt;
+                // Tiny splash sparkle when a foreground drop hits the top edge of the cursor
+                if ((layerFilter === null || layerFilter === 1) && dy < 0 && dist < 44 && ambientBgRipples.length < 28 && Math.random() < 0.08) {
+                    ambientBgRipples.push({
+                        x: drop.x,
+                        y: drop.y,
+                        r: 1,
+                        maxR: 7 + Math.random() * 6,
+                        alpha: 0.26 * strength
+                    });
+                }
+            }
+        }
+
+        if (drop.y > ambientBgHeight || drop.x > ambientBgWidth + 60) {
+            if (ambientBgRipples.length < 22 && drop.y > ambientBgHeight && Math.random() < 0.32) {
+                ambientBgRipples.push({
+                    x: Math.max(0, Math.min(ambientBgWidth, drop.x)),
+                    y: ambientBgHeight - 6 - Math.random() * 24,
+                    r: 1,
+                    maxR: 12 + Math.random() * 14,
+                    alpha: (0.26 + ambientBgThunder * 0.14) * strength
+                });
+            }
+            drop.y = -streakLen - Math.random() * 80;
+            drop.x = (Math.random() * 1.45 - 0.38) * ambientBgWidth;
+        }
+        ambientBgCtx.globalAlpha = Math.min(0.65, drop.alpha * (0.55 + strength * 0.45) + ambientBgThunder * 0.14);
+        ambientBgCtx.beginPath();
+        ambientBgCtx.moveTo(drop.x, drop.y);
+        ambientBgCtx.lineTo(drop.x - streakLen * slant, drop.y - streakLen);
+        ambientBgCtx.stroke();
+    }
+    if (layerFilter === null || layerFilter === 1) {
+        for (let i = ambientBgRipples.length - 1; i >= 0; i -= 1) {
+            const ripple = ambientBgRipples[i];
+            ripple.r += 34 * dt;
+            ripple.alpha -= 0.42 * dt;
+            if (ripple.alpha <= 0 || ripple.r >= ripple.maxR) {
+                ambientBgRipples.splice(i, 1);
+                continue;
+            }
+            ambientBgCtx.globalAlpha = ripple.alpha;
+            ambientBgCtx.beginPath();
+            ambientBgCtx.ellipse(ripple.x, ripple.y, ripple.r, ripple.r * 0.32, 0, 0, Math.PI * 2);
+            ambientBgCtx.stroke();
+        }
+    }
+}
+
 function seedAmbientBgParticles() {
     ambientBgRipples = [];
+    ambientBgTrees = [];
+    ambientBgThunder = 0;
+    ambientBgThunderFollowup = 0;
+    ambientBgThunderBolt = null;
+    ambientBgThunderNext = 4.5 + Math.random() * 7;
     const density = ambientBgIntensity / 100;
-    if (ambientBgMode === "rain") {
-        const count = Math.round(density * 110);
-        ambientBgParticles = Array.from({ length: count }, () => ({
-            x: Math.random() * ambientBgWidth,
-            y: Math.random() * ambientBgHeight,
-            len: 12 + Math.random() * 18,
-            speed: 520 + Math.random() * 380,
-            alpha: 0.14 + Math.random() * 0.24
-        }));
+    if (ambientBgMode === "rain" || ambientBgMode === "rain-trees") {
+        const count = Math.round(density * 120);
+        ambientBgParticles = Array.from({ length: count }, () => {
+            const isBack = ambientBgMode === "rain-trees" && Math.random() < 0.42;
+            return {
+                x: (Math.random() * 1.45 - 0.38) * ambientBgWidth,
+                y: Math.random() * ambientBgHeight,
+                len: isBack ? 9 + Math.random() * 12 : 12 + Math.random() * 18,
+                speed: isBack ? 390 + Math.random() * 240 : 520 + Math.random() * 380,
+                alpha: isBack ? 0.08 + Math.random() * 0.12 : 0.14 + Math.random() * 0.24,
+                layer: isBack ? 0 : 1
+            };
+        });
+        if (ambientBgMode === "rain-trees") {
+            seedAmbientBgTrees();
+        }
     } else if (ambientBgMode === "fireflies") {
         const count = Math.round(density * 52);
         ambientBgParticles = Array.from({ length: count }, () => ({
@@ -1398,55 +2203,115 @@ function drawAmbientBgFrame(now) {
     ambientBgTime += dt;
     const strength = ambientBgIntensity / 100;
 
+    // Smooth variable wind with periodic gusts for rain & trees
+    if (ambientBgMode === "rain" || ambientBgMode === "rain-trees") {
+        const breeze = 0.2 + 0.16 * Math.sin(ambientBgTime * 0.24) + 0.1 * Math.cos(ambientBgTime * 0.57 + 1.3);
+        const gustWave = Math.max(0, Math.sin(ambientBgTime * 0.13 - 0.8) * Math.sin(ambientBgTime * 0.41));
+        const targetWind = Math.max(0.08, Math.min(1, breeze + gustWave * 0.72));
+        ambientBgWind += (targetWind - ambientBgWind) * Math.min(1, dt * 1.4);
+    }
+
     ambientBgCtx.clearRect(0, 0, ambientBgWidth, ambientBgHeight);
 
     if (ambientBgMode === "rain") {
-        ambientBgCtx.strokeStyle = ambientBgAccent;
-        ambientBgCtx.lineWidth = 1.1;
-        ambientBgCtx.lineCap = "round";
-        for (let i = 0; i < ambientBgParticles.length; i += 1) {
-            const drop = ambientBgParticles[i];
-            drop.y += drop.speed * dt;
-            drop.x += drop.speed * 0.14 * dt;
-            if (drop.y > ambientBgHeight) {
-                if (ambientBgRipples.length < 18 && Math.random() < 0.32) {
-                    ambientBgRipples.push({
-                        x: Math.max(0, Math.min(ambientBgWidth, drop.x)),
-                        y: ambientBgHeight - 6 - Math.random() * 24,
-                        r: 1,
-                        maxR: 12 + Math.random() * 14,
-                        alpha: 0.28 * strength
-                    });
+        updateAndDrawThunder(dt, strength);
+        drawRainDropsAndRipples(dt, strength);
+        ambientBgCtx.globalAlpha = 1;
+    } else if (ambientBgMode === "rain-trees") {
+        // Distant thunder flash & bolt behind the forest silhouette
+        updateAndDrawThunder(dt, strength);
+
+        // Soft mist glow at the bottom horizon
+        const mistGrad = ambientBgCtx.createLinearGradient(0, ambientBgHeight * 0.52, 0, ambientBgHeight);
+        mistGrad.addColorStop(0, "transparent");
+        mistGrad.addColorStop(1, ambientBgAccent);
+        ambientBgCtx.fillStyle = mistGrad;
+        ambientBgCtx.globalAlpha = 0.07 + strength * 0.05 + ambientBgThunder * 0.08;
+        ambientBgCtx.fillRect(0, ambientBgHeight * 0.52, ambientBgWidth, ambientBgHeight * 0.48);
+
+        // Back rain behind the trees
+        drawRainDropsAndRipples(dt, strength, 0);
+
+        // Two large articulated framing trees with wind- & cursor-reactive boughs
+        const treeAlpha = 0.72 + strength * 0.18;
+        for (let t = 0; t < ambientBgTrees.length; t += 1) {
+            const tree = ambientBgTrees[t];
+            ambientBgCtx.globalAlpha = treeAlpha;
+            ambientBgCtx.drawImage(tree.trunkCanvas, 0, 0, ambientBgWidth, ambientBgHeight);
+            for (let b = 0; b < tree.boughs.length; b += 1) {
+                const bough = tree.boughs[b];
+                if (ambientCursor.active) {
+                    const boughX = bough.pivotX + bough.tipOffsetX;
+                    const boughY = bough.pivotY + bough.tipOffsetY;
+                    const dist = Math.hypot(ambientCursor.x - boughX, ambientCursor.y - boughY);
+                    if (dist < 220) {
+                        const influence = 1 - dist / 220;
+                        const push = Math.max(-0.14, Math.min(0.14, ambientCursor.vx * 0.00016 + (ambientCursor.x - boughX) * -0.00022)) * influence;
+                        bough.cursorAngle += (push - bough.cursorAngle) * Math.min(1, dt * 8);
+                    } else {
+                        bough.cursorAngle *= Math.max(0, 1 - dt * 3.2);
+                    }
+                } else {
+                    bough.cursorAngle *= Math.max(0, 1 - dt * 3.2);
                 }
-                drop.y = -drop.len - Math.random() * 60;
-                drop.x = Math.random() * ambientBgWidth - 40;
+                const windPush = ambientBgWind * bough.flex * (tree.side === "left" ? 1 : 0.78);
+                const sway = Math.sin(ambientBgTime * bough.speed + bough.phase) * bough.flex * (0.45 + ambientBgWind * 0.85);
+                const angle = windPush + sway + bough.cursorAngle;
+                ambientBgCtx.save();
+                ambientBgCtx.translate(bough.pivotX, bough.pivotY);
+                ambientBgCtx.rotate(angle);
+                ambientBgCtx.drawImage(bough.canvas, -bough.originX, -bough.originY, bough.width, bough.height);
+                ambientBgCtx.restore();
             }
-            ambientBgCtx.globalAlpha = drop.alpha * (0.55 + strength * 0.45);
-            ambientBgCtx.beginPath();
-            ambientBgCtx.moveTo(drop.x, drop.y);
-            ambientBgCtx.lineTo(drop.x - drop.len * 0.14, drop.y - drop.len);
-            ambientBgCtx.stroke();
         }
-        for (let i = ambientBgRipples.length - 1; i >= 0; i -= 1) {
-            const ripple = ambientBgRipples[i];
-            ripple.r += 34 * dt;
-            ripple.alpha -= 0.42 * dt;
-            if (ripple.alpha <= 0 || ripple.r >= ripple.maxR) {
-                ambientBgRipples.splice(i, 1);
-                continue;
-            }
-            ambientBgCtx.globalAlpha = ripple.alpha;
-            ambientBgCtx.beginPath();
-            ambientBgCtx.ellipse(ripple.x, ripple.y, ripple.r, ripple.r * 0.32, 0, 0, Math.PI * 2);
-            ambientBgCtx.stroke();
-        }
+
+        // Foreground wind-blown rain & ripples in front of the trees
+        drawRainDropsAndRipples(dt, strength, 1);
         ambientBgCtx.globalAlpha = 1;
     } else if (ambientBgMode === "fireflies") {
+        const cursorSpeed = Math.hypot(ambientCursor.vx, ambientCursor.vy);
+        // Soft warm lantern glow around the cursor
+        if (ambientCursor.active) {
+            const lanternGrad = ambientBgCtx.createRadialGradient(
+                ambientCursor.x, ambientCursor.y, 4,
+                ambientCursor.x, ambientCursor.y, 170
+            );
+            lanternGrad.addColorStop(0, ambientBgAccent);
+            lanternGrad.addColorStop(1, "transparent");
+            ambientBgCtx.fillStyle = lanternGrad;
+            ambientBgCtx.globalAlpha = 0.09 * strength;
+            ambientBgCtx.beginPath();
+            ambientBgCtx.arc(ambientCursor.x, ambientCursor.y, 170, 0, Math.PI * 2);
+            ambientBgCtx.fill();
+        }
         ambientBgCtx.fillStyle = ambientBgAccent;
         for (let i = 0; i < ambientBgParticles.length; i += 1) {
             const orb = ambientBgParticles[i];
-            orb.x += (orb.vx + Math.sin(ambientBgTime * 0.9 + orb.phase) * 14) * dt;
-            orb.y += orb.vy * dt;
+            let extraVx = 0;
+            let extraVy = 0;
+            let nearBoost = 0;
+            if (ambientCursor.active) {
+                const dx = ambientCursor.x - orb.x;
+                const dy = ambientCursor.y - orb.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 240 && dist > 1) {
+                    const pull = 1 - dist / 240;
+                    nearBoost = pull;
+                    const nx = dx / dist;
+                    const ny = dy / dist;
+                    if (cursorSpeed > 820) {
+                        // Fast swipe playfully scatters fireflies outward
+                        extraVx = -nx * 190 * pull;
+                        extraVy = -ny * 190 * pull;
+                    } else {
+                        // Gentle lantern orbit/attraction toward the cursor
+                        extraVx = (nx * 46 - ny * 38) * pull;
+                        extraVy = (ny * 46 + nx * 38) * pull;
+                    }
+                }
+            }
+            orb.x += (orb.vx + Math.sin(ambientBgTime * 0.9 + orb.phase) * 14 + extraVx) * dt;
+            orb.y += (orb.vy + extraVy) * dt;
             if (orb.y < -12) {
                 orb.y = ambientBgHeight + 12;
                 orb.x = Math.random() * ambientBgWidth;
@@ -1457,19 +2322,30 @@ function drawAmbientBgFrame(now) {
                 orb.x = -12;
             }
             const pulse = 0.45 + 0.55 * Math.sin(ambientBgTime * orb.twinkle + orb.phase);
-            ambientBgCtx.globalAlpha = (0.14 + pulse * 0.46) * (0.45 + strength * 0.55);
+            ambientBgCtx.globalAlpha = Math.min(0.95, (0.14 + pulse * 0.46 + nearBoost * 0.34) * (0.45 + strength * 0.55));
             ambientBgCtx.beginPath();
-            ambientBgCtx.arc(orb.x, orb.y, orb.r * (0.85 + pulse * 0.3), 0, Math.PI * 2);
+            ambientBgCtx.arc(orb.x, orb.y, orb.r * (0.85 + pulse * 0.3 + nearBoost * 0.45), 0, Math.PI * 2);
             ambientBgCtx.fill();
-            ambientBgCtx.globalAlpha = (0.06 + pulse * 0.14) * strength;
+            ambientBgCtx.globalAlpha = Math.min(0.45, (0.06 + pulse * 0.14 + nearBoost * 0.16) * strength);
             ambientBgCtx.beginPath();
-            ambientBgCtx.arc(orb.x, orb.y, orb.r * 3.1, 0, Math.PI * 2);
+            ambientBgCtx.arc(orb.x, orb.y, orb.r * (3.1 + nearBoost * 1.4), 0, Math.PI * 2);
             ambientBgCtx.fill();
         }
         ambientBgCtx.globalAlpha = 1;
     } else if (ambientBgMode === "aurora") {
+        // Smoothly lag cursor position so aurora curtains flow like silk
+        const targetAx = ambientCursor.active ? ambientCursor.x : ambientBgWidth * 0.5;
+        const targetAy = ambientCursor.active ? ambientCursor.y : ambientBgHeight * 0.4;
+        if (!ambientCursor.auroraX && !ambientCursor.auroraY) {
+            ambientCursor.auroraX = targetAx;
+            ambientCursor.auroraY = targetAy;
+        }
+        ambientCursor.auroraX += (targetAx - ambientCursor.auroraX) * Math.min(1, dt * 3.8);
+        ambientCursor.auroraY += (targetAy - ambientCursor.auroraY) * Math.min(1, dt * 3.8);
+
         const ribbons = 3;
         const step = Math.max(24, Math.round(ambientBgWidth / 48));
+        const cursorSpread = Math.max(180, ambientBgWidth * 0.18);
         for (let r = 0; r < ribbons; r += 1) {
             const baseY = ambientBgHeight * (0.24 + r * 0.24);
             const amp = (28 + r * 14) * (0.5 + strength * 0.65);
@@ -1480,14 +2356,39 @@ function drawAmbientBgFrame(now) {
             for (let x = 0; x <= ambientBgWidth + step; x += step) {
                 const wave = Math.sin(x * 0.0028 + ambientBgTime * (0.45 + r * 0.12) + r * 1.8) * amp
                     + Math.cos(x * 0.0052 - ambientBgTime * 0.3 + r) * (amp * 0.35);
-                ambientBgCtx.lineTo(x, baseY + wave);
+                let cursorPull = 0;
+                if (ambientCursor.active) {
+                    const dx = (x - ambientCursor.auroraX) / cursorSpread;
+                    const gauss = Math.exp(-(dx * dx));
+                    const pullStrength = 0.48 - r * 0.08;
+                    cursorPull = (ambientCursor.auroraY - baseY) * gauss * pullStrength * (0.65 + strength * 0.35);
+                }
+                ambientBgCtx.lineTo(x, baseY + wave + cursorPull);
             }
             ambientBgCtx.lineTo(ambientBgWidth, ambientBgHeight);
             ambientBgCtx.closePath();
             ambientBgCtx.fill();
         }
+        // Soft shimmer veil trailing the cursor across the aurora
+        if (ambientCursor.active) {
+            const veilGrad = ambientBgCtx.createRadialGradient(
+                ambientCursor.auroraX, ambientCursor.auroraY, 8,
+                ambientCursor.auroraX, ambientCursor.auroraY, 260
+            );
+            veilGrad.addColorStop(0, ambientBgAccent);
+            veilGrad.addColorStop(1, "transparent");
+            ambientBgCtx.fillStyle = veilGrad;
+            ambientBgCtx.globalAlpha = 0.085 * strength;
+            ambientBgCtx.beginPath();
+            ambientBgCtx.arc(ambientCursor.auroraX, ambientCursor.auroraY, 260, 0, Math.PI * 2);
+            ambientBgCtx.fill();
+        }
         ambientBgCtx.globalAlpha = 1;
     }
+
+    // Dampen cursor velocity smoothly when the pointer stops moving
+    ambientCursor.vx *= Math.max(0, 1 - dt * 5);
+    ambientCursor.vy *= Math.max(0, 1 - dt * 5);
 
     ambientBgFrame = requestAnimationFrame(drawAmbientBgFrame);
 }
@@ -1508,7 +2409,7 @@ function startAmbientBg() {
 }
 
 function updateAmbientBg(mode, intensity, save = true) {
-    const allowedModes = new Set(["none", "petals", "rain", "fireflies", "aurora"]);
+    const allowedModes = new Set(["none", "petals", "rain", "rain-trees", "fireflies", "aurora"]);
     ambientBgMode = allowedModes.has(mode) ? mode : "rain";
     const numericIntensity = Number(intensity);
     ambientBgIntensity = Number.isFinite(numericIntensity) && numericIntensity >= 0 && numericIntensity <= 100
@@ -1520,11 +2421,23 @@ function updateAmbientBg(mode, intensity, save = true) {
     }
     if (ambientBgIntensityInput) {
         ambientBgIntensityInput.value = String(ambientBgIntensity);
+        ambientBgIntensityInput.style.setProperty("--slider-progress", `${ambientBgIntensity}%`);
     }
     if (ambientBgIntensityValue) {
         ambientBgIntensityValue.value = `${ambientBgIntensity}%`;
         ambientBgIntensityValue.textContent = `${ambientBgIntensity}%`;
     }
+    if (welcomeBgIntensityInput) {
+        welcomeBgIntensityInput.value = String(ambientBgIntensity);
+        welcomeBgIntensityInput.style.setProperty("--slider-progress", `${ambientBgIntensity}%`);
+    }
+    if (welcomeBgIntensityValue) {
+        welcomeBgIntensityValue.value = `${ambientBgIntensity}%`;
+        welcomeBgIntensityValue.textContent = `${ambientBgIntensity}%`;
+    }
+    welcomeAtmoButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.welcomeAtmo === ambientBgMode));
+    });
 
     if (save) {
         localStorage.setItem("velvet-bg-mode", ambientBgMode);
@@ -1538,7 +2451,7 @@ function updateAmbientBg(mode, intensity, save = true) {
     }
 
     updatePetalIntensity(0, false);
-    refreshAmbientBgColors();
+    refreshAmbientBgColors(false);
     seedAmbientBgParticles();
     startAmbientBg();
 }
@@ -1548,6 +2461,9 @@ ambientBgModeSelect?.addEventListener("change", () => {
 });
 ambientBgIntensityInput?.addEventListener("input", () => {
     updateAmbientBg(ambientBgMode, ambientBgIntensityInput.value);
+});
+welcomeBgIntensityInput?.addEventListener("input", () => {
+    updateAmbientBg(ambientBgMode, welcomeBgIntensityInput.value);
 });
 window.addEventListener("resize", resizeAmbientBg, { passive: true });
 document.addEventListener("visibilitychange", () => {
@@ -1563,6 +2479,9 @@ petalIntensityInput?.addEventListener("input", () => {
 });
 jellyIntensityInput?.addEventListener("input", () => {
     updateJellyIntensity(jellyIntensityInput.value);
+});
+welcomeJellyIntensityInput?.addEventListener("input", () => {
+    updateJellyIntensity(welcomeJellyIntensityInput.value);
 });
 document.addEventListener("pointerdown", (event) => {
     const target = event.target.closest(jellyPopSelector);
@@ -1583,22 +2502,68 @@ function flushPointerMove() {
         return;
     }
 
-    const hoveredDockList = event.target.closest(".social-link-list, .bottom-bar-list");
+    // Track global cursor position and velocity for reactive atmospheres
+    const now = performance.now();
+    if (ambientCursor.lastX !== null && ambientCursor.lastTime > 0) {
+        const elapsed = Math.max((now - ambientCursor.lastTime) / 1000, 0.008);
+        const rawVx = (event.clientX - ambientCursor.lastX) / elapsed;
+        const rawVy = (event.clientY - ambientCursor.lastY) / elapsed;
+        ambientCursor.vx = ambientCursor.vx * 0.45 + Math.max(-2200, Math.min(2200, rawVx)) * 0.55;
+        ambientCursor.vy = ambientCursor.vy * 0.45 + Math.max(-2200, Math.min(2200, rawVy)) * 0.55;
+    }
+    ambientCursor.x = event.clientX;
+    ambientCursor.y = event.clientY;
+    ambientCursor.lastX = event.clientX;
+    ambientCursor.lastY = event.clientY;
+    ambientCursor.lastTime = now;
+    ambientCursor.active = true;
+
+    // Gentle cursor breeze wake on falling petals
+    if (ambientBgMode === "petals" && targetPetals > 0) {
+        const radius = 128;
+        const pushScale = Math.min(1.6, 0.55 + Math.hypot(ambientCursor.vx, ambientCursor.vy) / 900);
+        for (let i = 0; i < rosePetals.length; i += 1) {
+            const petal = rosePetals[i];
+            if (petal.hidden || petal.classList.contains("is-landed")) {
+                continue;
+            }
+            const rect = petal.getBoundingClientRect();
+            const px = rect.left + rect.width * 0.5;
+            const py = rect.top + rect.height * 0.5;
+            const dx = px - event.clientX;
+            const dy = py - event.clientY;
+            const dist = Math.hypot(dx, dy);
+            if (dist < radius && dist > 1) {
+                const force = (1 - dist / radius) * pushScale;
+                const driftX = (Number(petal.dataset.driftX) || 0) + (dx / dist) * 34 * force + ambientCursor.vx * 0.028 * force;
+                const driftY = (Number(petal.dataset.driftY) || 0) + (dy / dist) * 18 * force + ambientCursor.vy * 0.015 * force;
+                const clampedX = Math.max(-180, Math.min(180, driftX));
+                const clampedY = Math.max(-90, Math.min(110, driftY));
+                petal.dataset.driftX = clampedX.toFixed(1);
+                petal.dataset.driftY = clampedY.toFixed(1);
+                petal.style.translate = `${clampedX.toFixed(1)}px ${clampedY.toFixed(1)}px`;
+            }
+        }
+    }
+
+    const hoveredDockList = event.target.closest(".bottom-bar-list");
     if (hoveredDockList) {
-        const links = [...hoveredDockList.querySelectorAll(".social-link, .bottom-bar-link")];
+        const isVerticalDock = (navigationDock.dataset.dockPosition === "left" || navigationDock.dataset.dockPosition === "right")
+            && window.innerWidth > 700;
+        const links = [...hoveredDockList.querySelectorAll(".bottom-bar-link")];
         const measurements = links.map((link) => ({
             link,
             bounds: link.getBoundingClientRect(),
-            width: link.offsetWidth
+            size: isVerticalDock ? link.offsetHeight : link.offsetWidth
         }));
         hoveredDockList.classList.add("is-magnifying");
-        measurements.forEach(({ link, bounds, width }) => {
+        measurements.forEach(({ link, bounds, size }) => {
             const distance = Math.hypot(
                 event.clientX - (bounds.left + bounds.width / 2),
                 event.clientY - (bounds.top + bounds.height / 2)
             );
             const scale = 1 + 0.5 * Math.max(0, 1 - distance / 200);
-            const extraSpace = width * (scale - 1);
+            const extraSpace = size * (scale - 1);
             link.style.setProperty("--dock-scale", scale.toFixed(3));
             link.style.setProperty("--dock-gap", `${(extraSpace / 2).toFixed(2)}px`);
             link.style.zIndex = String(Math.round(scale * 100));
@@ -1672,12 +2637,25 @@ document.addEventListener("pointerup", (event) => {
 });
 document.addEventListener("pointercancel", () => {
     lastPetalSwipe = null;
+    ambientCursor.active = false;
+    ambientCursor.lastX = null;
+    ambientCursor.lastY = null;
+});
+document.addEventListener("pointerleave", () => {
+    ambientCursor.active = false;
+    ambientCursor.lastX = null;
+    ambientCursor.lastY = null;
+});
+window.addEventListener("blur", () => {
+    ambientCursor.active = false;
+    ambientCursor.lastX = null;
+    ambientCursor.lastY = null;
 });
 
 dockLists.forEach((dockList) => {
     dockList.addEventListener("pointerleave", () => {
         dockList.classList.remove("is-magnifying");
-        dockList.querySelectorAll(".social-link, .bottom-bar-link").forEach((link) => {
+        dockList.querySelectorAll(".bottom-bar-link").forEach((link) => {
             link.style.removeProperty("--dock-scale");
             link.style.removeProperty("--dock-gap");
             link.style.removeProperty("z-index");
@@ -1706,6 +2684,10 @@ document.addEventListener("keydown", (event) => {
     }
 
     if (event.key === "Escape") {
+        if (welcomeOverlay && !welcomeOverlay.hidden) {
+            closeWelcomeModal();
+            return;
+        }
         proxySettings.open = false;
         if (document.fullscreenElement === proxyStage) {
             void document.exitFullscreen().catch((error) => {
@@ -1747,7 +2729,12 @@ const initialTheme = themeChoices.some((choice) => choice.value === savedTheme)
     : "velvet";
 themeChoices.find((choice) => choice.value === initialTheme).checked = true;
 applyTheme(initialTheme);
+const savedDockPosition = localStorage.getItem(DOCK_POSITION_KEY) || "bottom";
+applyDockPosition(savedDockPosition, false);
 resizeAmbientBg();
 const savedAmbientBgMode = localStorage.getItem("velvet-bg-mode") || "rain";
 const savedAmbientBgIntensity = localStorage.getItem("velvet-bg-intensity");
 updateAmbientBg(savedAmbientBgMode, savedAmbientBgIntensity === null ? 60 : savedAmbientBgIntensity, false);
+if (!localStorage.getItem(ONBOARDED_KEY)) {
+    openWelcomeModal();
+}

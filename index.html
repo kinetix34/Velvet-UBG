@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,8 +13,10 @@
     <script src="https://kit.fontawesome.com/2347c50026.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap"
+        rel="stylesheet">
 </head>
+
 <body data-theme="velvet">
     <div class="app-shell">
         <main class="main-content" id="main-content">
@@ -23,23 +26,14 @@
                     <h1><span data-site-name data-petal-title>Velvet</span></h1>
                     <p class="home-description">new and upcoming ubg site?? 👀👀</p>
                     <form class="home-search rose-glass" id="home-search-form">
-                        <label class="visually-hidden" for="home-search-input">Can't search the web in offline singlefile</label>
+                        <label class="visually-hidden" for="home-search-input">Search anything or enter a
+                            website</label>
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                        <input id="home-search-input" type="search" placeholder="Search anything or enter a website..." autocomplete="off">
-                        <button type="submit">
-                            <i class="fa-solid fa-magnifying-glass search-button-icon" aria-hidden="true"></i>
-                            <span>Search</span>
-                        </button>
+                        <input id="home-search-input" type="search" placeholder="Search anything or enter a website..."
+                            autocomplete="off">
                     </form>
-                    <p class="home-search-hint" id="home-search-hint" role="status" aria-live="polite">(Searches open in proxy)</p>
-                    <div class="social-links">
-                        <h2>Developer Socials</h2>
-                        <div class="social-link-list">
-                            <a class="social-link" href="https://www.youtube.com/channel/UC-tbWjGPAxSZtopPolTvWug"><i class="fi fi-brands-youtube"></i>YouTube <span aria-hidden="true"></span></a>
-                            <a class="social-link" href="https://www.tiktok.com/@nickle746?is_from_webapp=1&sender_device=pc"><i class="fi fi-brands-tik-tok"></i>TikTok <span aria-hidden="true"></span></a>
-                            <a class="social-link" href="https://discord.gg/S7RE87NAX"><i class="fi fi-brands-discord"></i>Get more links<span aria-hidden="true"></span></a>
-                        </div>
-                    </div>
+                    <p class="home-search-hint" id="home-search-hint" role="status" aria-live="polite">(Searches open in
+                        proxy)</p>
                 </div>
             </section>
             <section class="page-section" id="games" hidden>
@@ -51,18 +45,24 @@
                         <label class="game-search rose-glass">
                             <span class="visually-hidden">Search games</span>
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                            <input id="game-search" type="search" placeholder="Search games..." autocomplete="off" disabled>
+                            <input id="game-search" type="search" placeholder="Search games..." autocomplete="off"
+                                disabled>
                         </label>
                     </header>
                     <div class="game-discovery-controls">
                         <div class="game-filters" role="group" aria-label="Filter games">
-                            <button class="game-action game-filter" type="button" data-game-filter="all" aria-pressed="true" disabled>All games</button>
-                            <button class="game-action game-filter" type="button" data-game-filter="favorites" aria-pressed="false" disabled>Favorites</button>
-                            <button class="game-action game-filter" type="button" data-game-filter="recent" aria-pressed="false" disabled>Recently played</button>
+                            <button class="game-action game-filter" type="button" data-game-filter="all"
+                                aria-pressed="true" disabled>All games</button>
+                            <button class="game-action game-filter" type="button" data-game-filter="favorites"
+                                aria-pressed="false" disabled>Favorites</button>
+                            <button class="game-action game-filter" type="button" data-game-filter="recent"
+                                aria-pressed="false" disabled>Recently played</button>
                         </div>
                     </div>
-                    <p class="games-status" id="games-status" data-state="idle" role="status" aria-live="polite">Open Games to load the catalog.</p>
-                    <button class="game-action games-retry" id="games-retry" type="button" hidden>Retry loading games</button>
+                    <p class="games-status" id="games-status" data-state="idle" role="status" aria-live="polite">Open
+                        Games to load the catalog.</p>
+                    <button class="game-action games-retry" id="games-retry" type="button" hidden>Retry loading
+                        games</button>
                     <div class="game-player rose-glass" id="game-player" hidden>
                         <div class="game-player-header">
                             <h2 id="selected-game-name"></h2>
@@ -71,7 +71,9 @@
                                 <button class="game-action" id="game-close" type="button">Back to games</button>
                             </div>
                         </div>
-                        <iframe id="game-frame" title="Selected game" allow="autoplay; fullscreen; gamepad; clipboard-write; screen-wake-lock; accelerometer; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <iframe id="game-frame" title="Selected game"
+                            allow="autoplay; fullscreen; gamepad; clipboard-write; screen-wake-lock; accelerometer; gyroscope; picture-in-picture"
+                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>
                     <div class="games-grid" id="games-grid"></div>
                 </div>
@@ -81,27 +83,33 @@
                 <div class="proxy-stage rose-glass" id="proxy-stage">
                     <div class="proxy-chrome rose-glass" id="proxy-chrome">
                         <div class="proxy-controls" aria-label="Browser controls">
-                            <button class="proxy-button icon-button" id="proxy-home" type="button" aria-label="Go to Google home" title="Google home">
+                            <button class="proxy-button icon-button" id="proxy-home" type="button"
+                                aria-label="Go to Google home" title="Google home">
                                 <i class="fa-solid fa-house" aria-hidden="true"></i>
                             </button>
-                            <button class="proxy-button icon-button" id="proxy-back" type="button" aria-label="Go back" title="Back" disabled>
+                            <button class="proxy-button icon-button" id="proxy-back" type="button" aria-label="Go back"
+                                title="Back" disabled>
                                 <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                             </button>
-                            <button class="proxy-button icon-button" id="proxy-forward" type="button" aria-label="Go forward" title="Forward" disabled>
+                            <button class="proxy-button icon-button" id="proxy-forward" type="button"
+                                aria-label="Go forward" title="Forward" disabled>
                                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </button>
-                            <button class="proxy-button icon-button" id="proxy-reload" type="button" aria-label="Reload page" title="Reload" disabled>
+                            <button class="proxy-button icon-button" id="proxy-reload" type="button"
+                                aria-label="Reload page" title="Reload" disabled>
                                 <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
                             </button>
                         </div>
                         <form class="proxy-toolbar" id="proxy-form">
                             <label class="visually-hidden" for="proxy-url">Website or search</label>
-                            <input id="proxy-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="Search with Google or enter a website">
+                            <input id="proxy-url" name="url" type="text" inputmode="url" autocomplete="url"
+                                placeholder="Search with Google or enter a website">
                             <button class="proxy-button proxy-go" type="submit">Go</button>
                         </form>
                         <div class="proxy-actions">
                             <details class="proxy-settings" id="proxy-settings">
-                                <summary class="proxy-button icon-button" aria-label="Proxy settings" title="Proxy settings">
+                                <summary class="proxy-button icon-button" aria-label="Proxy settings"
+                                    title="Proxy settings">
                                     <i class="fa-solid fa-gear" aria-hidden="true"></i>
                                 </summary>
                                 <div class="proxy-settings-menu rose-glass">
@@ -113,16 +121,19 @@
                                     <p>Searches use Google</p>
                                 </div>
                             </details>
-                            <button class="proxy-button icon-button" id="proxy-fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen">
+                            <button class="proxy-button icon-button" id="proxy-fullscreen" type="button"
+                                aria-label="Enter fullscreen" title="Fullscreen">
                                 <span aria-hidden="true">⛶</span>
                             </button>
                         </div>
                         <p class="proxy-status" id="proxy-status" role="status" aria-live="polite">Proxy loaded</p>
                     </div>
-                    <button class="proxy-toolbar-reveal" id="proxy-toolbar-reveal" type="button" aria-label="Show browser toolbar" tabindex="-1">
+                    <button class="proxy-toolbar-reveal" id="proxy-toolbar-reveal" type="button"
+                        aria-label="Show browser toolbar" tabindex="-1">
                         <span aria-hidden="true"></span>
                     </button>
-                    <iframe class="proxy-frame" id="proxy-frame" title="Scramjet proxy browser" referrerpolicy="no-referrer"></iframe>
+                    <iframe class="proxy-frame" id="proxy-frame" title="Scramjet proxy browser"
+                        referrerpolicy="no-referrer"></iframe>
                 </div>
             </section>
             <section class="page-section media-page" id="music" hidden>
@@ -138,91 +149,147 @@
                 <div class="media-viewer" id="media-viewer" hidden>
                     <div class="media-viewer-header">
                         <p class="media-viewer-status" id="media-viewer-status" role="status" aria-live="polite"></p>
-                        <button class="game-action media-back-button" id="media-back" type="button" aria-label="Back to categories" title="Back to categories">
+                        <button class="game-action media-back-button" id="media-back" type="button"
+                            aria-label="Back to categories" title="Back to categories">
                             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                         </button>
                     </div>
-                    <iframe class="media-frame" id="media-frame" title="Entertainment" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="no-referrer"></iframe>
+                    <iframe class="media-frame" id="media-frame" title="Entertainment"
+                        allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                        referrerpolicy="no-referrer"></iframe>
                 </div>
             </section>
             <section class="page-section" id="settings" hidden>
                 <h1>Settings</h1>
                 <p>Customize Velvet's look, background atmosphere, and feel.</p>
                 <div class="settings-grid">
-                    <div class="settings-group settings-group-wide">
-                        <h2 class="settings-group-title">Appearance</h2>
-                        <fieldset class="theme-options rose-glass">
-                            <legend>Color theme</legend>
+                    <fieldset class="settings-card settings-card-wide theme-options rose-glass">
+                        <legend class="visually-hidden">Color theme</legend>
+                        <div class="settings-card-header">
+                            <h2>Appearance</h2>
+                            <p>Choose a color palette for Velvet</p>
+                        </div>
+                        <div class="theme-grid">
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="velvet" checked>
-                                <span>Dark <small>Velvet</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="velvet" checked>
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Velvet</strong><small>Dark rose</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="light">
-                                <span>Light</span>
+                                <input class="visually-hidden" type="radio" name="theme" value="light">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Light</strong><small>Soft cream</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="delphinium">
-                                <span>Delphinium <small>Deep blue</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="delphinium">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Delphinium</strong><small>Deep blue</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="aurora">
-                                <span>Aurora <small>Sea glass</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="aurora">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Aurora</strong><small>Sea glass</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="ember">
-                                <span>Ember <small>Warm amber</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="ember">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Ember</strong><small>Warm amber</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="nocturne">
-                                <span>Nocturne <small>Violet dusk</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="nocturne">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Nocturne</strong><small>Violet dusk</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="sakura">
-                                <span>Sakura <small>Soft blossom</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="sakura">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Sakura</strong><small>Soft blossom</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="matcha">
-                                <span>Matcha <small>Mossy sage</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="matcha">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Matcha</strong><small>Mossy sage</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="cyber">
-                                <span>Cyber <small>Neon cyan</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="cyber">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Cyber</strong><small>Neon cyan</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="sunset">
-                                <span>Sunset <small>Coral twilight</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="sunset">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Sunset</strong><small>Coral twilight</small></span>
                             </label>
-                        </fieldset>
-                    </div>
-                    <div class="settings-group">
-                        <h2 class="settings-group-title">Atmosphere</h2>
-                        <fieldset class="petal-options rose-glass ambient-options">
-                            <legend>Live background</legend>
-                            <div class="ambient-mode-row">
-                                <label for="ambient-bg-mode">Effect</label>
-                                <select id="ambient-bg-mode" class="ambient-select">
-                                    <option value="none">None</option>
-                                    <option value="petals">Falling petals</option>
-                                    <option value="rain" selected>Rain</option>
-                                    <option value="fireflies">Fireflies</option>
-                                    <option value="aurora">Aurora waves</option>
-                                </select>
+                        </div>
+                    </fieldset>
+                    <fieldset class="settings-card petal-options rose-glass ambient-options">
+                        <legend class="visually-hidden">Live background</legend>
+                        <div class="settings-card-header">
+                            <h2>Atmosphere</h2>
+                            <p>Live background effect</p>
+                        </div>
+                        <div class="settings-row">
+                            <label for="ambient-bg-mode">Effect</label>
+                            <select id="ambient-bg-mode" class="ambient-select">
+                                <option value="none">None</option>
+                                <option value="petals">Falling petals</option>
+                                <option value="rain" selected>Rain</option>
+                                <option value="rain-trees">Rain and Trees</option>
+                                <option value="fireflies">Fireflies</option>
+                                <option value="aurora">Aurora waves</option>
+                            </select>
+                        </div>
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <label for="ambient-bg-intensity">Intensity</label>
+                                <output class="slider-value" id="ambient-bg-intensity-value"
+                                    for="ambient-bg-intensity">60%</output>
                             </div>
-                            <label for="ambient-bg-intensity">Intensity <output id="ambient-bg-intensity-value" for="ambient-bg-intensity">60%</output></label>
-                            <input id="ambient-bg-intensity" type="range" min="0" max="100" step="5" value="60">
-                            <p>Only one effect runs at a time. Pauses automatically when the tab is hidden.</p>
-                        </fieldset>
-                    </div>
-                    <div class="settings-group">
-                        <h2 class="settings-group-title">Motion</h2>
-                        <fieldset class="petal-options rose-glass jelly-options">
-                            <legend>Jelly physics</legend>
-                            <label for="jelly-intensity">Bounciness <output id="jelly-intensity-value" for="jelly-intensity">70%</output></label>
-                            <input id="jelly-intensity" type="range" min="0" max="100" step="5" value="70">
-                            <p>Tune how squishy and bouncy buttons, cards, and headings feel. Set to 0% for crisp motion.</p>
-                        </fieldset>
-                    </div>
+                            <input class="velvet-slider" id="ambient-bg-intensity" type="range" min="0" max="100"
+                                step="5" value="60">
+                        </div>
+                        <p class="settings-note">(pauses when off this tab))</p>
+                    </fieldset>
+                    <fieldset class="settings-card petal-options rose-glass jelly-options">
+                        <legend class="visually-hidden">Jelly physics</legend>
+                        <div class="settings-card-header">
+                            <h2>Motion</h2>
+                            <p>Button &amp; card jelly physics</p>
+                        </div>
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <label for="jelly-intensity">Bounciness</label>
+                                <output class="slider-value" id="jelly-intensity-value"
+                                    for="jelly-intensity">70%</output>
+                            </div>
+                            <input class="velvet-slider" id="jelly-intensity" type="range" min="0" max="100" step="5"
+                                value="70">
+                        </div>
+                        <p class="settings-note">disable by setting this to 0</p>
+                    </fieldset>
+                    <fieldset class="settings-card settings-card-wide petal-options rose-glass dock-options">
+                        <legend class="visually-hidden">Navigation dock</legend>
+                        <div class="settings-card-header">
+                            <h2>Navigation</h2>
+                            <p>where do you want it to be?</p>
+                        </div>
+                        <div class="dock-position-row">
+                            <div class="dock-position-group" role="group" aria-label="Navigation bar position">
+                                <button class="dock-pos-button" type="button" data-dock-pos="top"
+                                    aria-pressed="false">Top</button>
+                                <button class="dock-pos-button" type="button" data-dock-pos="bottom"
+                                    aria-pressed="true">Bottom</button>
+                                <button class="dock-pos-button" type="button" data-dock-pos="left"
+                                    aria-pressed="false">Left</button>
+                                <button class="dock-pos-button" type="button" data-dock-pos="right"
+                                    aria-pressed="false">Right</button>
+                            </div>
+                            <button class="welcome-replay-button" id="replay-welcome" type="button">
+                                <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                                <span>Setup guide</span>
+                            </button>
+                        </div>
+                    </fieldset>
                 </div>
             </section>
             <section class="page-section" id="login" hidden>
@@ -231,16 +298,14 @@
             </section>
             <section class="page-section" id="about" hidden>
                 <h1>Apps</h1>
-                <p class="sfs-intro">Launch emulators, code projects, and upload your own SWF files for playing on ruffle</p>
+                <p class="sfs-intro">Launch emulators, code projects, and upload your own SWF files for playing on
+                    ruffle</p>
                 <article class="game-card ruffle-app">
                     <div class="game-card-body">
                         <h2>Ruffle Player</h2>
                         <p>Load and play local Flash (SWF) files with the embedded Ruffle player.</p>
                     </div>
-                    <iframe
-                        src="singlefiles/RufflePlayerSA-DualWasm.html"
-                        title="Ruffle Flash player"
-                        loading="lazy"
+                    <iframe src="singlefiles/RufflePlayerSA-DualWasm.html" title="Ruffle Flash player" loading="lazy"
                         allow="autoplay; fullscreen">
                     </iframe>
                 </article>
@@ -249,50 +314,177 @@
                 <h1>Singlefiles</h1>
                 <p class="sfs-intro">Play things like eaglercraft and other single file games here</p>
             </section>
-            
+
         </main>
         <canvas class="ambient-bg" id="ambient-bg" aria-hidden="true"></canvas>
         <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
         <div class="navigation-dock" id="navigation-dock">
             <nav class="bottom-bar" id="main-navigation" aria-label="Main navigation">
                 <div class="bottom-bar-list">
-                    <a class="bottom-bar-link" href="#home" aria-label="Home" title="Home">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-house-chimney"></i></span><span class="nav-label">Home</span>
+                    <a class="bottom-bar-link" href="#home" aria-label="Home">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-house-chimney"></i></span><span
+                            class="nav-label">Home</span>
                     </a>
-                    <a class="bottom-bar-link" href="#games" aria-label="Games" title="Games">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span><span class="nav-label">Games</span>
+                    <a class="bottom-bar-link" href="#games" aria-label="Games">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span><span
+                            class="nav-label">Games</span>
                     </a>
-                    <a class="bottom-bar-link" href="#proxy" aria-label="Proxy" title="Proxy">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-network-wired"></i></span><span class="nav-label">Proxy</span>
+                    <a class="bottom-bar-link" href="#proxy" aria-label="Proxy">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-network-wired"></i></span><span
+                            class="nav-label">Proxy</span>
                     </a>
-                    <a class="bottom-bar-link" href="#music" aria-label="Music" title="Music">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span><span class="nav-label">Music</span>
+                    <a class="bottom-bar-link" href="#music" aria-label="Music">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span><span
+                            class="nav-label">Music</span>
                     </a>
-                    <a class="bottom-bar-link" href="#shows-tv" aria-label="Shows &amp; TV" title="Shows &amp; TV">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-tv"></i></span><span class="nav-label">Shows &amp; TV</span>
+                    <a class="bottom-bar-link" href="#shows-tv" aria-label="Shows &amp; TV">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-tv"></i></span><span
+                            class="nav-label">Shows &amp; TV</span>
                     </a>
-                    <a class="bottom-bar-link" href="#settings" aria-label="Settings" title="Settings">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-gear"></i></span><span class="nav-label">Settings</span>
+                    <a class="bottom-bar-link" href="#settings" aria-label="Settings">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-gear"></i></span><span
+                            class="nav-label">Settings</span>
                     </a>
-                    <a class="bottom-bar-link" href="#login" aria-label="Login" title="Login">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-circle-user"></i></span><span class="nav-label">Coming soon</span>
+                    <a class="bottom-bar-link" href="#login" aria-label="Login">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-circle-user"></i></span><span
+                            class="nav-label">Coming soon</span>
                     </a>
-                    <a class="bottom-bar-link" href="#chat" aria-label="Chat" title="Chat">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-message"></i></span><span class="nav-label">Coming soon</span>
+                    <a class="bottom-bar-link" href="#chat" aria-label="Chat">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-message"></i></span><span
+                            class="nav-label">Coming soon</span>
                     </a>
-                    <a class="bottom-bar-link" href="#about" aria-label="Apps" title="Apps">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span><span class="nav-label">Apps</span>
+                    <a class="bottom-bar-link" href="#about" aria-label="Apps">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span><span
+                            class="nav-label">Apps</span>
                     </a>
-                    <a class="bottom-bar-link" href="#sfs" aria-label="singlefiles" title="Singlefiles">
-                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-file"></i></span><span class="nav-label">Singlefiles</span>
+                    <a class="bottom-bar-link" href="#sfs" aria-label="singlefiles">
+                        <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-file"></i></span><span
+                            class="nav-label">Singlefiles</span>
                     </a>
                 </div>
             </nav>
-            <button class="navigation-toggle" id="navigation-toggle" type="button" aria-label="Minimize navigation" aria-controls="main-navigation" aria-expanded="true" title="Minimize navigation">
-                <span class="navigation-toggle-icon navigation-toggle-minus" aria-hidden="true"><i class="fa-solid fa-minus"></i></span>
-                <span class="navigation-toggle-icon navigation-toggle-plus" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            <button class="navigation-toggle" id="navigation-toggle" type="button" aria-label="Minimize navigation"
+                aria-controls="main-navigation" aria-expanded="true" title="Minimize navigation">
+                <span class="navigation-toggle-icon navigation-toggle-minus" aria-hidden="true"><i
+                        class="fa-solid fa-minus"></i></span>
+                <span class="navigation-toggle-icon navigation-toggle-plus" aria-hidden="true"><i
+                        class="fa-solid fa-plus"></i></span>
             </button>
         </div>
     </div>
+    <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title"
+        hidden>
+        <div class="welcome-modal rose-glass">
+            <div class="welcome-top">
+                <div class="welcome-dots" aria-label="Setup steps">
+                    <span class="welcome-dot is-active" data-welcome-dot="0"></span>
+                    <span class="welcome-dot" data-welcome-dot="1"></span>
+                    <span class="welcome-dot" data-welcome-dot="2"></span>
+                    <span class="welcome-dot" data-welcome-dot="3"></span>
+                </div>
+                <button class="welcome-skip" id="welcome-skip" type="button">Skip</button>
+            </div>
+            <div class="welcome-steps">
+                <div class="welcome-step is-active" data-welcome-step="0">
+                    <p class="home-eyebrow welcome-eyebrow">setup</p>
+                    <h2 id="welcome-title">Welcome to <span data-site-name>Velvet</span></h2>
+                    <div class="social-links welcome-socials">
+                        <h3>Developer Socials</h3>
+                        <div class="social-link-list">
+                            <a class="social-link" href="https://www.youtube.com/channel/UC-tbWjGPAxSZtopPolTvWug"><i
+                                    class="fi fi-brands-youtube"></i>YouTube <span aria-hidden="true"></span></a>
+                            <a class="social-link"
+                                href="https://www.tiktok.com/@nickle746?is_from_webapp=1&sender_device=pc"><i
+                                    class="fi fi-brands-tik-tok"></i>TikTok <span aria-hidden="true"></span></a>
+                            <a class="social-link" href="https://discord.gg/S7RE87NAX"><i
+                                    class="fi fi-brands-discord"></i>Get more links<span aria-hidden="true"></span></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-step" data-welcome-step="1" hidden>
+                    <h2>where do you want the buttons?</h2>
+                    <div class="welcome-dock-picker">
+                        <div class="welcome-screen-preview" id="welcome-screen-preview" data-preview-pos="bottom"
+                            aria-hidden="true">
+                            <span class="welcome-preview-bar"></span>
+                            <span class="welcome-preview-content"></span>
+                        </div>
+                        <div class="welcome-dock-buttons" role="group" aria-label="Navigation bar position">
+                            <button class="dock-pos-button" type="button" data-dock-pos="top" aria-pressed="false">
+                                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>Top</span>
+                            </button>
+                            <button class="dock-pos-button" type="button" data-dock-pos="bottom" aria-pressed="true">
+                                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i><span>Bottom</span>
+                            </button>
+                            <button class="dock-pos-button" type="button" data-dock-pos="left" aria-pressed="false">
+                                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Left</span>
+                            </button>
+                            <button class="dock-pos-button" type="button" data-dock-pos="right" aria-pressed="false">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>Right</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-step" data-welcome-step="2" hidden>
+                    <h2>Pick your color theme</h2>
+                    <p class="welcome-subtitle">(you can always change this in settings)</p>
+                    <div class="welcome-theme-grid" id="welcome-theme-grid" role="group" aria-label="Color theme"></div>
+                </div>
+                <div class="welcome-step" data-welcome-step="3" hidden>
+                    <h2>Set the atmosphere &amp; feel</h2>
+                    <p class="welcome-subtitle">(you can always change this in settings)</p>
+                    <div class="welcome-atmosphere-grid" role="group" aria-label="Live background effect">
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="rain-trees"
+                            aria-pressed="false">
+                            <i class="fa-solid fa-tree" aria-hidden="true"></i><span>Rain and Trees</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="rain" aria-pressed="true">
+                            <i class="fa-solid fa-cloud-rain" aria-hidden="true"></i><span>Rain</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="petals"
+                            aria-pressed="false">
+                            <i class="fa-solid fa-spa" aria-hidden="true"></i><span>Petals</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="fireflies"
+                            aria-pressed="false">
+                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>Fireflies</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="aurora"
+                            aria-pressed="false">
+                            <i class="fa-solid fa-water" aria-hidden="true"></i><span>Aurora</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="none" aria-pressed="false">
+                            <i class="fa-solid fa-ban" aria-hidden="true"></i><span>None</span>
+                        </button>
+                    </div>
+                    <div class="welcome-sliders">
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <label for="welcome-bg-intensity">Atmosphere intensity</label>
+                                <output class="slider-value" id="welcome-bg-intensity-value"
+                                    for="welcome-bg-intensity">60%</output>
+                            </div>
+                            <input class="velvet-slider" id="welcome-bg-intensity" type="range" min="0" max="100"
+                                step="5" value="60">
+                        </div>
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <label for="welcome-jelly-intensity">Jelly bounciness</label>
+                                <output class="slider-value" id="welcome-jelly-intensity-value"
+                                    for="welcome-jelly-intensity">70%</output>
+                            </div>
+                            <input class="velvet-slider" id="welcome-jelly-intensity" type="range" min="0" max="100"
+                                step="5" value="70">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="welcome-actions">
+                <button class="welcome-secondary" id="welcome-back" type="button" hidden>Back</button>
+                <button class="welcome-primary" id="welcome-next" type="button">Get started</button>
+            </div>
+        </div>
+    </div>
 </body>
+
 </html>

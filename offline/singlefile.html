@@ -205,7 +205,10 @@ button {
     color: var(--text);
 }
 
-.bottom-bar-link:hover,
+.bottom-bar-link:hover {
+    transform: translateY(-2px);
+}
+
 .game-play:hover,
 .game-action:hover,
 .proxy-button:hover:not(:disabled) {
@@ -213,22 +216,6 @@ button {
     box-shadow: 0 7px 20px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
-.bottom-bar-link:hover {
-    border-color: color-mix(in srgb, var(--accent) 65%, transparent);
-    background:
-        radial-gradient(
-            110px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-            color-mix(in srgb, var(--accent) 20%, transparent),
-            transparent 76%
-        ),
-        transparent;
-    box-shadow:
-        0 0 22px color-mix(in srgb, var(--accent) 28%, transparent),
-        inset 0 0 12px color-mix(in srgb, var(--accent) 10%, transparent);
-}
-
-.bottom-bar-link,
-.social-link,
 .home-search button,
 .proxy-button,
 .game-play,
@@ -241,8 +228,6 @@ button {
     transition-duration: 0.2s;
 }
 
-.bottom-bar-link::before,
-.social-link::before,
 .home-search button::before,
 .proxy-button::before,
 .game-play::before,
@@ -266,16 +251,12 @@ button {
     transition: opacity 0.2s;
 }
 
-.bottom-bar-link:hover::before,
-.social-link:hover::before,
 .home-search button:hover::before,
 .proxy-button:hover::before,
 .game-play:hover::before,
 .game-action:hover::before,
 .game-favorite:hover::before,
 .theme-choice:hover::before,
-.bottom-bar-link:focus-visible::before,
-.social-link:focus-visible::before,
 .home-search button:focus-visible::before,
 .proxy-button:focus-visible::before,
 .game-play:focus-visible::before,
@@ -285,8 +266,6 @@ button {
     opacity: 1;
 }
 
-.bottom-bar-link:hover,
-.social-link:hover,
 .home-search button:hover,
 .proxy-button:hover:not(:disabled),
 .game-play:hover,
@@ -298,8 +277,6 @@ button {
 }
 
 .bottom-bar-link:hover .nav-icon,
-.social-link:hover i,
-.social-link:hover svg,
 .proxy-button:hover i,
 .proxy-button:hover svg,
 .proxy-button:hover span,
@@ -388,6 +365,182 @@ button {
         transform 0.65s cubic-bezier(0.2, 1.25, 0.35, 1);
 }
 
+.navigation-dock[data-dock-position="top"] {
+    top: 16px;
+    bottom: auto;
+}
+
+.navigation-dock[data-dock-position="left"],
+.navigation-dock[data-dock-position="right"] {
+    top: 50%;
+    bottom: auto;
+    flex-direction: column;
+    width: auto;
+    height: max-content;
+    transform: translateY(-50%);
+}
+
+.navigation-dock[data-dock-position="left"] {
+    right: auto;
+    left: 16px;
+}
+
+.navigation-dock[data-dock-position="right"] {
+    right: 16px;
+    left: auto;
+}
+
+.navigation-dock[data-dock-position="left"] .bottom-bar,
+.navigation-dock[data-dock-position="right"] .bottom-bar {
+    width: auto;
+    max-width: none;
+    height: var(--navigation-expanded-height, max-content);
+    max-height: calc(100vh - 108px);
+    transform-origin: center bottom;
+    transition:
+        height 0.62s cubic-bezier(0.18, 1.3, 0.34, 1),
+        max-height 0.62s cubic-bezier(0.18, 1.3, 0.34, 1),
+        opacity 0.46s ease,
+        filter 0.58s ease,
+        transform 0.62s cubic-bezier(0.18, 1.3, 0.34, 1);
+}
+
+.navigation-dock[data-dock-position="left"].is-minimized .bottom-bar,
+.navigation-dock[data-dock-position="right"].is-minimized .bottom-bar {
+    width: auto;
+    max-width: none;
+    height: 0;
+    max-height: 0;
+    transform: translateY(52px) scaleY(0.05);
+}
+
+.navigation-dock[data-dock-position="left"] .bottom-bar-list,
+.navigation-dock[data-dock-position="right"] .bottom-bar-list {
+    flex-direction: column;
+    transform-origin: center bottom;
+}
+
+.navigation-dock[data-dock-position="left"].is-minimized .bottom-bar-list,
+.navigation-dock[data-dock-position="right"].is-minimized .bottom-bar-list {
+    transform: translateY(58px) scale(0.58) rotate(5deg);
+}
+
+.navigation-dock[data-dock-position="left"].is-minimized .bottom-bar-link,
+.navigation-dock[data-dock-position="right"].is-minimized .bottom-bar-link {
+    transform: translateY(52px) scale(0.72);
+}
+
+.navigation-dock[data-dock-position="top"] .bottom-bar-link {
+    transform-origin: center top;
+}
+
+.navigation-dock[data-dock-position="top"] .bottom-bar-link:hover {
+    transform: translateY(2px);
+}
+
+.navigation-dock[data-dock-position="left"] .bottom-bar-link,
+.navigation-dock[data-dock-position="right"] .bottom-bar-link {
+    margin-inline: 0;
+    margin-block: var(--dock-gap, 0px);
+}
+
+.navigation-dock[data-dock-position="left"] .bottom-bar-link {
+    transform-origin: left center;
+}
+
+.navigation-dock[data-dock-position="left"] .bottom-bar-link:hover {
+    transform: translateX(2px);
+}
+
+.navigation-dock[data-dock-position="right"] .bottom-bar-link {
+    transform-origin: right center;
+}
+
+.navigation-dock[data-dock-position="right"] .bottom-bar-link:hover {
+    transform: translateX(-2px);
+}
+
+.navigation-dock[data-dock-position="top"] .bottom-bar-link .nav-label {
+    top: calc(100% + 10px);
+    bottom: auto;
+    transform: translate(-50%, -6px) scale(calc(0.88 / var(--dock-scale, 1)));
+    transform-origin: center top;
+}
+
+.navigation-dock[data-dock-position="top"] .bottom-bar-link:hover .nav-label,
+.navigation-dock[data-dock-position="top"] .bottom-bar-link:focus-visible .nav-label {
+    transform: translate(-50%, 0) scale(calc(1 / var(--dock-scale, 1)));
+}
+
+.navigation-dock[data-dock-position="top"] .bottom-bar-link::after {
+    top: 3px;
+    bottom: auto;
+}
+
+.navigation-dock[data-dock-position="left"] .bottom-bar-link .nav-label {
+    top: 50%;
+    bottom: auto;
+    left: calc(100% + 12px);
+    transform: translate(-6px, -50%) scale(calc(0.88 / var(--dock-scale, 1)));
+    transform-origin: left center;
+}
+
+.navigation-dock[data-dock-position="left"] .bottom-bar-link:hover .nav-label,
+.navigation-dock[data-dock-position="left"] .bottom-bar-link:focus-visible .nav-label {
+    transform: translate(0, -50%) scale(calc(1 / var(--dock-scale, 1)));
+}
+
+.navigation-dock[data-dock-position="left"] .bottom-bar-link::after {
+    top: 50%;
+    bottom: auto;
+    left: 3px;
+    transform: translateY(-50%) scale(0.4);
+}
+
+.navigation-dock[data-dock-position="left"] .bottom-bar-link[aria-current="page"]::after {
+    transform: translateY(-50%) scale(1);
+}
+
+.navigation-dock[data-dock-position="right"] .bottom-bar-link .nav-label {
+    top: 50%;
+    right: calc(100% + 12px);
+    bottom: auto;
+    left: auto;
+    transform: translate(6px, -50%) scale(calc(0.88 / var(--dock-scale, 1)));
+    transform-origin: right center;
+}
+
+.navigation-dock[data-dock-position="right"] .bottom-bar-link:hover .nav-label,
+.navigation-dock[data-dock-position="right"] .bottom-bar-link:focus-visible .nav-label {
+    transform: translate(0, -50%) scale(calc(1 / var(--dock-scale, 1)));
+}
+
+.navigation-dock[data-dock-position="right"] .bottom-bar-link::after {
+    top: 50%;
+    right: 3px;
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%) scale(0.4);
+}
+
+.navigation-dock[data-dock-position="right"] .bottom-bar-link[aria-current="page"]::after {
+    transform: translateY(-50%) scale(1);
+}
+
+@media (min-width: 701px) {
+    body[data-dock-position="top"] .main-content:not(.proxy-view):not(.media-viewer-mode) {
+        padding-top: 96px;
+    }
+
+    body[data-dock-position="left"] .main-content:not(.proxy-view):not(.media-viewer-mode) {
+        padding-left: 96px;
+    }
+
+    body[data-dock-position="right"] .main-content:not(.proxy-view):not(.media-viewer-mode) {
+        padding-right: 96px;
+    }
+}
+
 .bottom-bar {
     position: relative;
     display: block;
@@ -424,7 +577,7 @@ button {
 .bottom-bar-list {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
     transition:
         opacity 0.28s ease,
         filter 0.45s ease,
@@ -475,14 +628,15 @@ button {
 
 .navigation-toggle {
     display: grid;
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
     place-items: center;
     border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
     border-radius: 50%;
     background: color-mix(in srgb, var(--sidebar) 82%, transparent);
     color: var(--accent);
+    font-size: 1.15rem;
     box-shadow: 0 8px 26px color-mix(in srgb, #000 30%, transparent), inset 0 1px 0 var(--glass-highlight);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -527,30 +681,112 @@ button {
 }
 
 .bottom-bar-link {
+    position: relative;
     display: flex;
-    min-height: 44px;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border: 1px solid transparent;
-    border-radius: 14px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     color: var(--muted);
     white-space: nowrap;
     scale: var(--dock-scale, 1);
     margin-inline: var(--dock-gap, 0px);
     transform-origin: center bottom;
+    transition-property: transform, scale, margin, color, opacity, filter;
+    transition-duration: 0.2s;
 }
 
-.bottom-bar-link[aria-current="page"] {
-    border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+.bottom-bar-link .nav-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    font-size: 1.55rem;
+    transition: color 0.2s ease, filter 0.2s ease;
+}
+
+.bottom-bar-link .nav-label {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    padding: 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+    border-radius: 999px;
     background:
-        radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.08), transparent 64%),
-        transparent;
+        linear-gradient(160deg, color-mix(in srgb, var(--glass-highlight) 85%, transparent), transparent 60%),
+        color-mix(in srgb, var(--panel) 84%, transparent);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 8px 22px rgba(0, 0, 0, 0.26);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    text-shadow: none;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(calc(0.88 / var(--dock-scale, 1)));
+    transform-origin: center bottom;
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    transition:
+        opacity 0.16s ease,
+        transform 0.24s var(--jelly-ease, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.bottom-bar-link::after {
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.4);
+    transition: opacity 0.2s ease, transform 0.28s var(--jelly-ease, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.bottom-bar-link[aria-current="page"] .nav-icon,
+.bottom-bar-link:hover .nav-icon,
+.bottom-bar-link:focus-visible .nav-icon {
+    color: var(--accent);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+.bottom-bar-link[aria-current="page"]::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+.bottom-bar-link:hover .nav-label,
+.bottom-bar-link:focus-visible .nav-label {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(calc(1 / var(--dock-scale, 1)));
+}
+
+.bottom-bar-link:focus-visible {
+    z-index: 200;
+}
+
+.navigation-dock.is-minimized .bottom-bar-link .nav-label {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .bottom-bar-link:hover {
-    border-color: var(--accent);
     color: var(--accent);
 }
 
@@ -579,7 +815,7 @@ button {
     line-height: 1.7;
 }
 
-.page-section:not(.home-page):not(#games):not(#proxy) > p {
+.page-section:not(.home-page):not(#games):not(#proxy):not(#settings) > p {
     max-width: none;
     padding: 18px 20px;
     border: 1px solid color-mix(in srgb, var(--text) 12%, var(--border));
@@ -749,10 +985,10 @@ button {
 .home-search {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: min(100%, 620px);
+    gap: 14px;
+    width: min(100%, 580px);
     margin: 30px auto 0;
-    padding: 8px 9px 8px 17px;
+    padding: 8px 22px;
     border: 1px solid var(--border);
     border-radius: 14px;
     background: transparent;
@@ -851,7 +1087,8 @@ button {
     background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, white), color-mix(in srgb, var(--accent-dark) 74%, transparent));
     opacity: 0.62;
     transform: translate3d(0, 0, 0) rotate(-24deg);
-    will-change: transform;
+    transition: translate 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, translate;
     animation: rose-fall var(--petal-duration) linear var(--petal-delay) 1 both;
 }
 
@@ -1503,13 +1740,6 @@ button {
     margin-top: 18px;
 }
 
-@media (min-width: 701px) {
-    .social-link-list.is-magnifying {
-        flex-wrap: nowrap;
-    }
-}
-
-.social-link,
 .theme-choice {
     padding: 12px 16px;
     border: 1px solid var(--border);
@@ -1521,14 +1751,10 @@ button {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    scale: var(--dock-scale, 1);
-    margin-inline: var(--dock-gap, 0px);
-    transform-origin: center bottom;
-}
-
-.social-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
 }
 
 .media-page {
@@ -1653,6 +1879,18 @@ button {
     transform: translate(-50%, 24px) scale(0.84);
 }
 
+.app-shell:has(.main-content.media-viewer-mode) .navigation-dock[data-dock-position="top"] {
+    transform: translate(-50%, -24px) scale(0.84);
+}
+
+.app-shell:has(.main-content.media-viewer-mode) .navigation-dock[data-dock-position="left"] {
+    transform: translate(-24px, -50%) scale(0.84);
+}
+
+.app-shell:has(.main-content.media-viewer-mode) .navigation-dock[data-dock-position="right"] {
+    transform: translate(24px, -50%) scale(0.84);
+}
+
 .media-category-list {
     display: flex;
     flex-wrap: wrap;
@@ -1667,28 +1905,35 @@ button {
 }
 
 .theme-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    width: min(100%, 900px);
-    margin: 24px 0 0;
-    padding: 18px;
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    margin: 0;
+    padding: 22px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-surface);
     background: transparent;
 }
 
-.theme-options legend {
-    margin-bottom: 12px;
-    font-size: 1.1rem;
-    font-weight: bold;
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 10px;
 }
 
 .theme-choice {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
     cursor: pointer;
+}
+
+.theme-choice:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .theme-choice:has(input:checked) {
@@ -1696,49 +1941,66 @@ button {
     box-shadow: 0 0 0 1px var(--accent);
 }
 
-.theme-choice input {
-    accent-color: var(--accent-dark);
+.theme-swatch {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+    border-radius: 50%;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.theme-choice:has(input[value="velvet"]) .theme-swatch { background: linear-gradient(135deg, #16070d 45%, #ff9db5 55%); }
+.theme-choice:has(input[value="light"]) .theme-swatch { background: linear-gradient(135deg, #fff7f9 45%, #c1325b 55%); }
+.theme-choice:has(input[value="delphinium"]) .theme-swatch { background: linear-gradient(135deg, #080f24 45%, #94b5ff 55%); }
+.theme-choice:has(input[value="aurora"]) .theme-swatch { background: linear-gradient(135deg, #071a1a 45%, #76e6c6 55%); }
+.theme-choice:has(input[value="ember"]) .theme-swatch { background: linear-gradient(135deg, #1b1008 45%, #ffc16b 55%); }
+.theme-choice:has(input[value="nocturne"]) .theme-swatch { background: linear-gradient(135deg, #130b20 45%, #d1a2ff 55%); }
+.theme-choice:has(input[value="sakura"]) .theme-swatch { background: linear-gradient(135deg, #fff3f6 45%, #e05780 55%); }
+.theme-choice:has(input[value="matcha"]) .theme-swatch { background: linear-gradient(135deg, #0c1610 45%, #95d5a6 55%); }
+.theme-choice:has(input[value="cyber"]) .theme-swatch { background: linear-gradient(135deg, #090d16 45%, #38f2ff 55%); }
+.theme-choice:has(input[value="sunset"]) .theme-swatch { background: linear-gradient(135deg, #190a18 45%, #ff8a75 55%); }
+
+.theme-label {
+    display: grid;
+    min-width: 0;
+    gap: 1px;
+    line-height: 1.25;
+}
+
+.theme-label strong {
+    font-size: 0.94rem;
+    font-weight: 600;
+}
+
+.theme-label small {
+    color: var(--muted);
+    font-size: 0.76rem;
 }
 
 .petal-options {
-    display: grid;
-    width: min(100%, 900px);
-    gap: 12px;
-    margin: 20px 0 0;
-    padding: 18px;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+    padding: 22px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-surface);
     background: transparent;
 }
 
-.petal-options legend {
-    margin-bottom: 8px;
-    font-size: 1.1rem;
-    font-weight: bold;
-}
-
 .petal-options label {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
     color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 500;
 }
 
-.petal-options output {
-    color: var(--accent);
-    font-weight: bold;
-}
-
-.petal-options input {
-    width: 100%;
-    accent-color: var(--accent-dark);
-    cursor: pointer;
-}
-
-.petal-options p {
-    margin: 0;
+.settings-note {
+    margin: auto 0 0;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
 }
 
 :focus-visible {
@@ -1758,9 +2020,31 @@ button {
         flex-direction: column;
     }
 
-    .navigation-dock {
+    .navigation-dock,
+    .navigation-dock[data-dock-position="top"],
+    .navigation-dock[data-dock-position="left"],
+    .navigation-dock[data-dock-position="right"] {
+        top: auto;
+        right: auto;
         bottom: max(12px, env(safe-area-inset-bottom));
+        left: 50%;
+        flex-direction: row;
+        width: max-content;
+        height: auto;
         max-width: calc(100vw - 20px);
+        transform: translateX(-50%);
+    }
+
+    .navigation-dock[data-dock-position="left"] .bottom-bar,
+    .navigation-dock[data-dock-position="right"] .bottom-bar {
+        height: auto;
+        max-height: none;
+        max-width: calc(100vw - 80px);
+    }
+
+    .navigation-dock[data-dock-position="left"] .bottom-bar-list,
+    .navigation-dock[data-dock-position="right"] .bottom-bar-list {
+        flex-direction: row;
     }
 
     .bottom-bar {
@@ -1771,12 +2055,21 @@ button {
     .bottom-bar-list {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 3px;
+        gap: 4px;
     }
 
     .bottom-bar-link {
-        min-width: 36px;
-        padding: 7px 5px;
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        padding: 0;
+    }
+
+    .bottom-bar-link .nav-icon {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        font-size: 1.25rem;
     }
 
     .bottom-bar-link .nav-label {
@@ -1798,12 +2091,8 @@ button {
     }
 
     .home-search {
-        gap: 8px;
-        padding-left: 12px;
-    }
-
-    .home-search button {
-        padding: 10px 12px;
+        gap: 12px;
+        padding: 6px 16px;
     }
 
     .games-header {
@@ -1893,7 +2182,6 @@ button {
     }
 }
 
-.bottom-bar-link,
 .home-search,
 .game-search,
 .game-player,
@@ -1980,7 +2268,7 @@ button {
 .proxy-settings-menu,
 .theme-options,
 .petal-options,
-.page-section:not(.home-page):not(#games):not(#proxy) > p {
+.page-section:not(.home-page):not(#games):not(#proxy):not(#settings) > p {
     border-radius: var(--radius-surface);
 }
 
@@ -2008,8 +2296,6 @@ button {
     }
 
     .bottom-bar-link:hover .nav-icon,
-    .social-link:hover i,
-    .social-link:hover svg,
     .home-search button:hover .search-button-icon,
     .proxy-button:hover i,
     .proxy-button:hover svg,
@@ -2287,63 +2573,202 @@ button {
 .settings-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 980px;
-    margin-top: 22px;
+    gap: 18px;
+    max-width: 920px;
+    margin-top: 26px;
 }
 
-.settings-group {
-    display: grid;
-    align-content: start;
-    gap: 10px;
-}
-
-.settings-group-wide {
+.settings-card-wide {
     grid-column: 1 / -1;
 }
 
-.settings-group-title {
-    margin: 0;
-    color: var(--accent);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+.settings-card-header {
+    display: grid;
+    gap: 4px;
 }
 
-.settings-group .theme-options,
-.settings-group .petal-options {
-    margin-top: 0;
-    max-width: none;
+.settings-card-header h2 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.settings-card-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.slider-control {
+    display: grid;
+    gap: 10px;
+}
+
+.slider-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.slider-value {
+    min-width: 50px;
+    padding: 4px 10px;
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+/* Custom bar slider */
+.velvet-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    margin: 4px 0;
+    border: 1px solid color-mix(in srgb, var(--text) 12%, var(--border));
+    border-radius: 999px;
+    background:
+        linear-gradient(90deg, var(--accent-dark), var(--accent)) 0 / var(--slider-progress, 60%) 100% no-repeat,
+        color-mix(in srgb, var(--sidebar) 70%, transparent);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.velvet-slider:hover {
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+}
+
+.velvet-slider:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.velvet-slider::-webkit-slider-runnable-track {
     height: 100%;
+    border-radius: 999px;
+    background: transparent;
+}
+
+.velvet-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -6px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--text);
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.35),
+        0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    cursor: grab;
+    transition: transform 0.18s var(--jelly-ease), box-shadow 0.18s ease;
+}
+
+.velvet-slider:hover::-webkit-slider-thumb {
+    transform: scale(1.12);
+    box-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.35),
+        0 0 14px color-mix(in srgb, var(--accent) 52%, transparent);
+}
+
+.velvet-slider:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(0.96);
+}
+
+.velvet-slider::-moz-range-track {
+    height: 100%;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+}
+
+.velvet-slider::-moz-range-progress {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+}
+
+.velvet-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--text);
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.35),
+        0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    cursor: grab;
+    transition: transform 0.18s var(--jelly-ease), box-shadow 0.18s ease;
+}
+
+.velvet-slider:hover::-moz-range-thumb {
+    transform: scale(1.12);
+    box-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.35),
+        0 0 14px color-mix(in srgb, var(--accent) 52%, transparent);
+}
+
+.velvet-slider:active::-moz-range-thumb {
+    cursor: grabbing;
+    transform: scale(0.96);
 }
 
 @media (max-width: 720px) {
     .settings-grid {
         grid-template-columns: 1fr;
     }
+
+    .theme-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.ambient-options {
+.ambient-options,
+.jelly-options {
     margin-top: 0;
 }
 
-.ambient-mode-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
-}
-
 .ambient-select {
-    padding: 8px 12px;
+    min-width: 158px;
+    padding: 8px 14px;
     border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
-    border-radius: 10px;
-    background: var(--sidebar);
+    border-radius: 999px;
+    background:
+        linear-gradient(160deg, color-mix(in srgb, var(--glass-highlight) 85%, transparent), transparent 60%),
+        color-mix(in srgb, var(--panel) 54%, transparent);
     color: var(--text);
     font: inherit;
+    font-size: 0.92rem;
     cursor: pointer;
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ambient-select:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.ambient-select option {
+    background: var(--panel);
+    color: var(--text);
 }
 
 .ambient-select:focus-visible {
@@ -2454,41 +2879,451 @@ button {
     }
 }
 
-/* Liquid glass blur on buttons everywhere except the Games page */
-.page-section:not(#games) button,
-.page-section:not(#games) .theme-choice,
-.navigation-dock .bottom-bar-link,
-.navigation-dock .navigation-toggle,
-.home-page .social-link {
+/* Frosted liquid glass blur on all buttons */
+/* Dock position picker & welcome setup guide */
+.dock-position-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dock-position-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dock-pos-button,
+.welcome-replay-button,
+.welcome-atmo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid color-mix(in srgb, var(--text) 14%, var(--border));
+    border-radius: 999px;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s var(--jelly-ease), border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dock-pos-button[aria-pressed="true"],
+.welcome-atmo-button[aria-pressed="true"] {
+    border-color: var(--accent) !important;
+    color: var(--accent);
+    box-shadow:
+        0 0 0 1px var(--accent),
+        inset 0 1px 0 var(--glass-highlight),
+        0 6px 20px color-mix(in srgb, var(--accent) 20%, transparent) !important;
+}
+
+.welcome-overlay {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: color-mix(in srgb, var(--background) 42%, transparent);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    animation: welcome-fade-in 0.28s ease-out both;
+}
+
+.welcome-overlay[hidden] {
+    display: none;
+}
+
+@keyframes welcome-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.welcome-modal {
+    display: grid;
+    width: min(100%, 560px);
+    max-height: min(90vh, 660px);
+    overflow-y: auto;
+    gap: 22px;
+    padding: clamp(22px, 4vw, 32px);
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
+    border-radius: var(--radius-surface);
+    background:
+        linear-gradient(160deg, color-mix(in srgb, var(--glass-highlight) 80%, transparent), transparent 55%),
+        color-mix(in srgb, var(--panel) 72%, transparent);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 24px 64px rgba(0, 0, 0, 0.42);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    backdrop-filter: blur(26px) saturate(165%);
+    animation: welcome-modal-in 0.42s var(--jelly-ease) both;
+}
+
+@keyframes welcome-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.welcome-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.welcome-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.welcome-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--muted) 38%, transparent);
+    transition: width 0.28s var(--jelly-ease), background-color 0.24s ease;
+}
+
+.welcome-dot.is-active {
+    width: 24px;
+    background: var(--accent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.welcome-skip,
+.welcome-secondary,
+.welcome-primary {
+    padding: 9px 18px;
+    border: 1px solid color-mix(in srgb, var(--text) 14%, var(--border));
+    border-radius: 999px;
     background:
         linear-gradient(160deg, color-mix(in srgb, var(--glass-highlight) 85%, transparent), transparent 60%),
-        color-mix(in srgb, var(--panel) 42%, transparent);
+        color-mix(in srgb, var(--panel) 54%, transparent);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    transition: transform 0.2s var(--jelly-ease), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.welcome-skip {
+    padding: 6px 14px;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.welcome-primary {
+    margin-left: auto;
+    padding: 11px 24px;
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+    background:
+        linear-gradient(160deg, color-mix(in srgb, var(--accent) 28%, transparent), transparent 65%),
+        color-mix(in srgb, var(--accent-dark) 52%, transparent);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 8px 24px color-mix(in srgb, var(--accent-dark) 32%, transparent);
+}
+
+.welcome-primary:hover,
+.welcome-secondary:hover,
+.welcome-skip:hover,
+.dock-pos-button:hover,
+.welcome-replay-button:hover,
+.welcome-atmo-button:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+}
+
+.welcome-step {
+    display: grid;
+    gap: 16px;
+    animation: welcome-step-in 0.28s var(--jelly-ease) both;
+}
+
+.welcome-step[hidden] {
+    display: none;
+}
+
+@keyframes welcome-step-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-eyebrow {
+    margin: 0;
+}
+
+.welcome-step h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    letter-spacing: -0.03em;
+}
+
+.welcome-subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.55;
+}
+
+.welcome-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.welcome-highlights span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--panel) 45%, transparent);
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.welcome-highlights i {
+    color: var(--accent);
+}
+
+.welcome-dock-picker {
+    display: grid;
+    gap: 16px;
+}
+
+.welcome-screen-preview {
+    position: relative;
+    height: 132px;
+    border: 1px solid color-mix(in srgb, var(--text) 14%, var(--border));
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 68%),
+        color-mix(in srgb, var(--background) 65%, transparent);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    overflow: hidden;
+}
+
+.welcome-preview-content {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 42%;
+    height: 18px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 12%, transparent);
+    transform: translate(-50%, -50%);
+}
+
+.welcome-preview-bar {
+    position: absolute;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 65%, transparent);
+    transition: all 0.35s var(--jelly-ease);
+}
+
+.welcome-screen-preview[data-preview-pos="bottom"] .welcome-preview-bar {
+    bottom: 12px;
+    left: 50%;
+    width: 48%;
+    height: 8px;
+    transform: translateX(-50%);
+}
+
+.welcome-screen-preview[data-preview-pos="top"] .welcome-preview-bar {
+    top: 12px;
+    left: 50%;
+    width: 48%;
+    height: 8px;
+    transform: translateX(-50%);
+}
+
+.welcome-screen-preview[data-preview-pos="left"] .welcome-preview-bar {
+    top: 50%;
+    left: 14px;
+    width: 8px;
+    height: 54%;
+    transform: translateY(-50%);
+}
+
+.welcome-screen-preview[data-preview-pos="right"] .welcome-preview-bar {
+    top: 50%;
+    right: 14px;
+    width: 8px;
+    height: 54%;
+    transform: translateY(-50%);
+}
+
+.welcome-dock-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.welcome-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+.welcome-theme-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--text) 14%, var(--border));
+    border-radius: var(--radius-control);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s var(--jelly-ease), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.welcome-theme-button[aria-pressed="true"] {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 1px var(--accent), inset 0 1px 0 var(--glass-highlight) !important;
+}
+
+.welcome-atmosphere-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.welcome-atmo-button {
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: 16px;
+    font-size: 0.84rem;
+}
+
+.welcome-atmo-button i {
+    color: var(--accent);
+    font-size: 1.05rem;
+}
+
+.welcome-sliders {
+    display: grid;
+    gap: 14px;
+    margin-top: 2px;
+}
+
+.welcome-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+@media (max-width: 520px) {
+    .welcome-dock-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .welcome-atmosphere-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.page-section button:not(.proxy-toolbar-reveal):not(.media-back-button):not([aria-pressed="true"]),
+.page-section .game-play,
+.page-section .game-favorite:not([aria-pressed="true"]),
+.page-section .game-action:not([aria-pressed="true"]):not(.media-back-button),
+.page-section .proxy-button,
+.page-section .theme-choice,
+.navigation-dock .navigation-toggle,
+.welcome-modal .social-link {
+    background:
+        linear-gradient(160deg, color-mix(in srgb, var(--glass-highlight) 85%, transparent), transparent 60%),
+        color-mix(in srgb, var(--panel) 48%, transparent);
     border-color: color-mix(in srgb, var(--text) 14%, var(--border));
     box-shadow:
         inset 0 1px 0 var(--glass-highlight),
         0 6px 20px rgba(0, 0, 0, 0.14);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
 }
 
-.page-section:not(#games) button:hover:not(:disabled),
-.page-section:not(#games) .theme-choice:hover,
-.navigation-dock .bottom-bar-link:hover,
-.navigation-dock .navigation-toggle:hover,
-.home-page .social-link:hover {
+.welcome-socials {
+    margin-top: 8px;
+}
+
+.welcome-socials h3 {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.welcome-socials .social-link-list {
+    justify-content: flex-start;
+    margin-top: 0;
+}
+
+#games .game-filter[aria-pressed="true"] {
     background:
         linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
         color-mix(in srgb, var(--panel) 54%, transparent);
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
 }
 
-/* Explicitly keep Games page buttons blur-free for smooth scrolling */
-#games button,
-#games .game-play,
-#games .game-favorite,
-#games .game-action {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+#games .game-favorite[aria-pressed="true"] {
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+}
+
+.page-section .theme-choice:has(input:checked) {
+    background:
+        linear-gradient(160deg, color-mix(in srgb, var(--accent) 18%, transparent), transparent 62%),
+        color-mix(in srgb, var(--panel) 58%, transparent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), inset 0 1px 0 var(--glass-highlight);
+}
+
+.page-section button:not(.proxy-toolbar-reveal):not(.media-back-button):hover:not(:disabled),
+.page-section .game-play:hover,
+.page-section .game-favorite:hover,
+.page-section .game-action:not(.media-back-button):hover,
+.page-section .proxy-button:hover:not(:disabled),
+.page-section .theme-choice:hover,
+.navigation-dock .navigation-toggle:hover {
+    background:
+        linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+        color-mix(in srgb, var(--panel) 60%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
 }
 
 </style>
@@ -2535,20 +3370,8 @@ button {
                         <label class="visually-hidden" for="home-search-input">Search the web!</label>
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                         <input id="home-search-input" type="search" placeholder="Unavailable in this Apps Script edition" autocomplete="off" disabled>
-                        <button type="submit" disabled>
-                            <i class="fa-solid fa-magnifying-glass search-button-icon" aria-hidden="true"></i>
-                            <span>Search</span>
-                        </button>
                     </form>
                     <p class="home-search-hint" id="home-search-hint" role="status" aria-live="polite">Web search needs the separately hosted Scramjet proxy and is unavailable in this Apps Script edition.</p>
-                    <div class="social-links">
-                        <h2>Developer Socials</h2>
-                        <div class="social-link-list">
-                            <a class="social-link" href="https://www.youtube.com/channel/UC-tbWjGPAxSZtopPolTvWug"><i class="fi fi-brands-youtube"></i>YouTube <span aria-hidden="true"></span></a>
-                            <a class="social-link" href="https://www.tiktok.com/@nickle746?is_from_webapp=1&sender_device=pc"><i class="fi fi-brands-tik-tok"></i>TikTok <span aria-hidden="true"></span></a>
-                            <a class="social-link" href="https://discord.gg/S7RE87NAX"><i class="fi fi-brands-discord"></i>Get more links<span aria-hidden="true"></span></a>
-                        </div>
-                    </div>
                 </div>
             </section>
             <section class="page-section" id="games" hidden>
@@ -2666,80 +3489,125 @@ button {
                 <h1>Settings</h1>
                 <p>Customize Velvet's look, background atmosphere, and feel.</p>
                 <div class="settings-grid">
-                    <div class="settings-group settings-group-wide">
-                        <h2 class="settings-group-title">Appearance</h2>
-                        <fieldset class="theme-options rose-glass">
-                            <legend>Color theme</legend>
+                    <fieldset class="settings-card settings-card-wide theme-options rose-glass">
+                        <legend class="visually-hidden">Color theme</legend>
+                        <div class="settings-card-header">
+                            <h2>Appearance</h2>
+                            <p>Choose a color palette for Velvet</p>
+                        </div>
+                        <div class="theme-grid">
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="velvet" checked>
-                                <span>Dark <small>Velvet</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="velvet" checked>
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Velvet</strong><small>Dark rose</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="light">
-                                <span>Light</span>
+                                <input class="visually-hidden" type="radio" name="theme" value="light">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Light</strong><small>Soft cream</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="delphinium">
-                                <span>Delphinium <small>Deep blue</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="delphinium">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Delphinium</strong><small>Deep blue</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="aurora">
-                                <span>Aurora <small>Sea glass</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="aurora">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Aurora</strong><small>Sea glass</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="ember">
-                                <span>Ember <small>Warm amber</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="ember">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Ember</strong><small>Warm amber</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="nocturne">
-                                <span>Nocturne <small>Violet dusk</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="nocturne">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Nocturne</strong><small>Violet dusk</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="sakura">
-                                <span>Sakura <small>Soft blossom</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="sakura">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Sakura</strong><small>Soft blossom</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="matcha">
-                                <span>Matcha <small>Mossy sage</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="matcha">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Matcha</strong><small>Mossy sage</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="cyber">
-                                <span>Cyber <small>Neon cyan</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="cyber">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Cyber</strong><small>Neon cyan</small></span>
                             </label>
                             <label class="theme-choice">
-                                <input type="radio" name="theme" value="sunset">
-                                <span>Sunset <small>Coral twilight</small></span>
+                                <input class="visually-hidden" type="radio" name="theme" value="sunset">
+                                <span class="theme-swatch" aria-hidden="true"></span>
+                                <span class="theme-label"><strong>Sunset</strong><small>Coral twilight</small></span>
                             </label>
-                        </fieldset>
-                    </div>
-                    <div class="settings-group">
-                        <h2 class="settings-group-title">Atmosphere</h2>
-                        <fieldset class="petal-options rose-glass ambient-options">
-                            <legend>Live background</legend>
-                            <div class="ambient-mode-row">
-                                <label for="ambient-bg-mode">Effect</label>
-                                <select id="ambient-bg-mode" class="ambient-select">
-                                    <option value="none">None</option>
-                                    <option value="petals">Falling petals</option>
-                                    <option value="rain" selected>Rain</option>
-                                    <option value="fireflies">Fireflies</option>
-                                    <option value="aurora">Aurora waves</option>
-                                </select>
+                        </div>
+                    </fieldset>
+                    <fieldset class="settings-card petal-options rose-glass ambient-options">
+                        <legend class="visually-hidden">Live background</legend>
+                        <div class="settings-card-header">
+                            <h2>Atmosphere</h2>
+                            <p>Live background effect</p>
+                        </div>
+                        <div class="settings-row">
+                            <label for="ambient-bg-mode">Effect</label>
+                            <select id="ambient-bg-mode" class="ambient-select">
+                                <option value="none">None</option>
+                                <option value="petals">Falling petals</option>
+                                <option value="rain" selected>Rain</option>
+                                <option value="rain-trees">Rain &amp; Trees</option>
+                                <option value="fireflies">Fireflies</option>
+                                <option value="aurora">Aurora waves</option>
+                            </select>
+                        </div>
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <label for="ambient-bg-intensity">Intensity</label>
+                                <output class="slider-value" id="ambient-bg-intensity-value" for="ambient-bg-intensity">60%</output>
                             </div>
-                            <label for="ambient-bg-intensity">Intensity <output id="ambient-bg-intensity-value" for="ambient-bg-intensity">60%</output></label>
-                            <input id="ambient-bg-intensity" type="range" min="0" max="100" step="5" value="60">
-                            <p>Only one effect runs at a time. Pauses automatically when the tab is hidden.</p>
-                        </fieldset>
-                    </div>
-                    <div class="settings-group">
-                        <h2 class="settings-group-title">Motion</h2>
-                        <fieldset class="petal-options rose-glass jelly-options">
-                            <legend>Jelly physics</legend>
-                            <label for="jelly-intensity">Bounciness <output id="jelly-intensity-value" for="jelly-intensity">70%</output></label>
-                            <input id="jelly-intensity" type="range" min="0" max="100" step="5" value="70">
-                            <p>Tune how squishy and bouncy buttons, cards, and headings feel. Set to 0% for crisp motion.</p>
-                        </fieldset>
-                    </div>
+                            <input class="velvet-slider" id="ambient-bg-intensity" type="range" min="0" max="100" step="5" value="60">
+                        </div>
+                        <p class="settings-note">Pauses automatically when the tab is hidden.</p>
+                    </fieldset>
+                    <fieldset class="settings-card petal-options rose-glass jelly-options">
+                        <legend class="visually-hidden">Jelly physics</legend>
+                        <div class="settings-card-header">
+                            <h2>Motion</h2>
+                            <p>Button &amp; card jelly physics</p>
+                        </div>
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <label for="jelly-intensity">Bounciness</label>
+                                <output class="slider-value" id="jelly-intensity-value" for="jelly-intensity">70%</output>
+                            </div>
+                            <input class="velvet-slider" id="jelly-intensity" type="range" min="0" max="100" step="5" value="70">
+                        </div>
+                        <p class="settings-note">Set to 0% for crisp, minimal motion.</p>
+                    </fieldset>
+                    <fieldset class="settings-card settings-card-wide petal-options rose-glass dock-options">
+                        <legend class="visually-hidden">Navigation dock</legend>
+                        <div class="settings-card-header">
+                            <h2>Navigation</h2>
+                            <p>Choose where the icon bar sits on screen</p>
+                        </div>
+                        <div class="dock-position-row">
+                            <div class="dock-position-group" role="group" aria-label="Navigation bar position">
+                                <button class="dock-pos-button" type="button" data-dock-pos="top" aria-pressed="false">Top</button>
+                                <button class="dock-pos-button" type="button" data-dock-pos="bottom" aria-pressed="true">Bottom</button>
+                                <button class="dock-pos-button" type="button" data-dock-pos="left" aria-pressed="false">Left</button>
+                                <button class="dock-pos-button" type="button" data-dock-pos="right" aria-pressed="false">Right</button>
+                            </div>
+                            <button class="welcome-replay-button" id="replay-welcome" type="button">
+                                <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                                <span>Setup guide</span>
+                            </button>
+                        </div>
+                    </fieldset>
                 </div>
             </section>
             <section class="page-section" id="login" hidden>
@@ -2767,31 +3635,31 @@ button {
         <div class="navigation-dock" id="navigation-dock">
             <nav class="bottom-bar" id="main-navigation" aria-label="Main navigation">
                 <div class="bottom-bar-list">
-                    <a class="bottom-bar-link" href="#home" aria-label="Home" title="Home">
+                    <a class="bottom-bar-link" href="#home" aria-label="Home">
                         <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-house-chimney"></i></span><span class="nav-label">Home</span>
                     </a>
-                    <a class="bottom-bar-link" href="#games" aria-label="Games" title="Games">
+                    <a class="bottom-bar-link" href="#games" aria-label="Games">
                         <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span><span class="nav-label">Games</span>
                     </a>
-                    <a class="bottom-bar-link" href="#proxy" aria-label="Proxy" title="Proxy">
+                    <a class="bottom-bar-link" href="#proxy" aria-label="Proxy">
                         <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-ban"></i></span><span class="nav-label">Proxy</span>
                     </a>
-                    <a class="bottom-bar-link" href="#music" aria-label="Music" title="Music">
+                    <a class="bottom-bar-link" href="#music" aria-label="Music">
                         <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span><span class="nav-label">Music</span>
                     </a>
-                    <a class="bottom-bar-link" href="#shows-tv" aria-label="Shows &amp; TV" title="Shows &amp; TV">
+                    <a class="bottom-bar-link" href="#shows-tv" aria-label="Shows &amp; TV">
                         <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-ban"></i></span><span class="nav-label">Shows &amp; TV</span>
                     </a>
-                    <a class="bottom-bar-link" href="#settings" aria-label="Settings" title="Settings">
+                    <a class="bottom-bar-link" href="#settings" aria-label="Settings">
                         <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-gear"></i></span><span class="nav-label">Settings</span>
                     </a>
-                    <a class="bottom-bar-link" href="#login" aria-label="Login" title="Login">
+                    <a class="bottom-bar-link" href="#login" aria-label="Login">
                         <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-circle-user"></i></span><span class="nav-label">Coming soon</span>
                     </a>
-<a class="bottom-bar-link" href="#about" aria-label="Apps" title="Apps">
+<a class="bottom-bar-link" href="#about" aria-label="Apps">
                         <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-ban"></i></span><span class="nav-label">Apps</span>
                     </a>
-                    <a class="bottom-bar-link" href="#sfs" aria-label="singlefiles" title="Singlefiles">
+                    <a class="bottom-bar-link" href="#sfs" aria-label="singlefiles">
                         <span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-file"></i></span><span class="nav-label">Singlefiles</span>
                     </a>
                 </div>
@@ -2800,6 +3668,106 @@ button {
                 <span class="navigation-toggle-icon navigation-toggle-minus" aria-hidden="true"><i class="fa-solid fa-minus"></i></span>
                 <span class="navigation-toggle-icon navigation-toggle-plus" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
             </button>
+        </div>
+    </div>
+    <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+        <div class="welcome-modal rose-glass">
+            <div class="welcome-top">
+                <div class="welcome-dots" aria-label="Setup steps">
+                    <span class="welcome-dot is-active" data-welcome-dot="0"></span>
+                    <span class="welcome-dot" data-welcome-dot="1"></span>
+                    <span class="welcome-dot" data-welcome-dot="2"></span>
+                    <span class="welcome-dot" data-welcome-dot="3"></span>
+                </div>
+                <button class="welcome-skip" id="welcome-skip" type="button">Skip</button>
+            </div>
+            <div class="welcome-steps">
+                <div class="welcome-step is-active" data-welcome-step="0">
+                    <p class="home-eyebrow welcome-eyebrow">FIRST TIME SETUP</p>
+                    <h2 id="welcome-title">Welcome to <span data-site-name>Velvet</span></h2>
+                    <div class="social-links welcome-socials">
+                        <h3>Developer Socials</h3>
+                        <div class="social-link-list">
+                            <a class="social-link" href="https://www.youtube.com/channel/UC-tbWjGPAxSZtopPolTvWug"><i class="fi fi-brands-youtube"></i>YouTube <span aria-hidden="true"></span></a>
+                            <a class="social-link" href="https://www.tiktok.com/@nickle746?is_from_webapp=1&sender_device=pc"><i class="fi fi-brands-tik-tok"></i>TikTok <span aria-hidden="true"></span></a>
+                            <a class="social-link" href="https://discord.gg/S7RE87NAX"><i class="fi fi-brands-discord"></i>Get more links<span aria-hidden="true"></span></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-step" data-welcome-step="1" hidden>
+                    <h2>Where should the buttons go?</h2>
+                    <p class="welcome-subtitle">Click an edge to move the navigation bar right now.</p>
+                    <div class="welcome-dock-picker">
+                        <div class="welcome-screen-preview" id="welcome-screen-preview" data-preview-pos="bottom" aria-hidden="true">
+                            <span class="welcome-preview-bar"></span>
+                            <span class="welcome-preview-content"></span>
+                        </div>
+                        <div class="welcome-dock-buttons" role="group" aria-label="Navigation bar position">
+                            <button class="dock-pos-button" type="button" data-dock-pos="top" aria-pressed="false">
+                                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>Top</span>
+                            </button>
+                            <button class="dock-pos-button" type="button" data-dock-pos="bottom" aria-pressed="true">
+                                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i><span>Bottom</span>
+                            </button>
+                            <button class="dock-pos-button" type="button" data-dock-pos="left" aria-pressed="false">
+                                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Left</span>
+                            </button>
+                            <button class="dock-pos-button" type="button" data-dock-pos="right" aria-pressed="false">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>Right</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-step" data-welcome-step="2" hidden>
+                    <h2>Pick your color theme</h2>
+                    <p class="welcome-subtitle">Switch themes instantly — you can always change it in Settings.</p>
+                    <div class="welcome-theme-grid" id="welcome-theme-grid" role="group" aria-label="Color theme"></div>
+                </div>
+                <div class="welcome-step" data-welcome-step="3" hidden>
+                    <h2>Set the atmosphere &amp; feel</h2>
+                    <p class="welcome-subtitle">Move your cursor across the background to interact with each effect.</p>
+                    <div class="welcome-atmosphere-grid" role="group" aria-label="Live background effect">
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="rain-trees" aria-pressed="false">
+                            <i class="fa-solid fa-tree" aria-hidden="true"></i><span>Rain &amp; Trees</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="rain" aria-pressed="true">
+                            <i class="fa-solid fa-cloud-rain" aria-hidden="true"></i><span>Rain</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="petals" aria-pressed="false">
+                            <i class="fa-solid fa-spa" aria-hidden="true"></i><span>Petals</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="fireflies" aria-pressed="false">
+                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>Fireflies</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="aurora" aria-pressed="false">
+                            <i class="fa-solid fa-water" aria-hidden="true"></i><span>Aurora</span>
+                        </button>
+                        <button class="welcome-atmo-button" type="button" data-welcome-atmo="none" aria-pressed="false">
+                            <i class="fa-solid fa-ban" aria-hidden="true"></i><span>None</span>
+                        </button>
+                    </div>
+                    <div class="welcome-sliders">
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <label for="welcome-bg-intensity">Atmosphere intensity</label>
+                                <output class="slider-value" id="welcome-bg-intensity-value" for="welcome-bg-intensity">60%</output>
+                            </div>
+                            <input class="velvet-slider" id="welcome-bg-intensity" type="range" min="0" max="100" step="5" value="60">
+                        </div>
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <label for="welcome-jelly-intensity">Jelly bounciness</label>
+                                <output class="slider-value" id="welcome-jelly-intensity-value" for="welcome-jelly-intensity">70%</output>
+                            </div>
+                            <input class="velvet-slider" id="welcome-jelly-intensity" type="range" min="0" max="100" step="5" value="70">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="welcome-actions">
+                <button class="welcome-secondary" id="welcome-back" type="button" hidden>Back</button>
+                <button class="welcome-primary" id="welcome-next" type="button">Get started</button>
+            </div>
         </div>
     </div>
 <script>
@@ -2848,7 +3816,7 @@ const chatSendButton = document.querySelector("#chat-send");
 const homeSearchForm = document.querySelector("#home-search-form");
 const homeSearchInput = document.querySelector("#home-search-input");
 const homeSearchHint = document.querySelector("#home-search-hint");
-const dockLists = [...document.querySelectorAll(".social-link-list, .bottom-bar-list")];
+const dockLists = [...document.querySelectorAll(".bottom-bar-list")];
 const mediaCategoryButtons = [...document.querySelectorAll("[data-media-url]")];
 const gamesSearch = document.querySelector("#game-search");
 const gamesGrid = document.querySelector("#games-grid");
@@ -2863,7 +3831,22 @@ const gameFrame = document.querySelector("#game-frame");
 const selectedGameName = document.querySelector("#selected-game-name");
 const gameFullscreenButton = document.querySelector("#game-fullscreen");
 const gameCloseButton = document.querySelector("#game-close");
-const hoverEffectSelector = ".rose-glass, .bottom-bar-link, .navigation-toggle, .social-link, .home-search button, .proxy-button, .game-play, .game-action, .game-favorite, .theme-choice";
+const dockPosButtons = [...document.querySelectorAll("[data-dock-pos]")];
+const welcomeOverlay = document.querySelector("#welcome-overlay");
+const welcomeSteps = [...document.querySelectorAll("[data-welcome-step]")];
+const welcomeDots = [...document.querySelectorAll("[data-welcome-dot]")];
+const welcomeBackButton = document.querySelector("#welcome-back");
+const welcomeNextButton = document.querySelector("#welcome-next");
+const welcomeSkipButton = document.querySelector("#welcome-skip");
+const welcomeReplayButton = document.querySelector("#replay-welcome");
+const welcomeScreenPreview = document.querySelector("#welcome-screen-preview");
+const welcomeThemeGrid = document.querySelector("#welcome-theme-grid");
+const welcomeAtmoButtons = [...document.querySelectorAll("[data-welcome-atmo]")];
+const welcomeBgIntensityInput = document.querySelector("#welcome-bg-intensity");
+const welcomeBgIntensityValue = document.querySelector("#welcome-bg-intensity-value");
+const welcomeJellyIntensityInput = document.querySelector("#welcome-jelly-intensity");
+const welcomeJellyIntensityValue = document.querySelector("#welcome-jelly-intensity-value");
+const hoverEffectSelector = ".rose-glass, .bottom-bar-link, .navigation-toggle, .home-search button, .proxy-button, .game-play, .game-action, .game-favorite, .theme-choice, .dock-pos-button, .welcome-atmo-button, .welcome-theme-button";
 const loadedScripts = new Map();
 const MAX_PETALS = 36;
 const MAX_PETALS_PER_BUTTON = 5;
@@ -2871,6 +3854,9 @@ const MAX_CHAT_MESSAGES = 100;
 const MAX_RECENT_GAMES = 8;
 const FAVORITE_GAMES_KEY = "velvet-favorite-games";
 const RECENT_GAMES_KEY = "velvet-recent-games";
+const DOCK_POSITION_KEY = "velvet-dock-position";
+const ONBOARDED_KEY = "velvet-onboarded";
+let currentWelcomeStep = 0;
 const SERAPH_BASE = "https://cdn.jsdelivr.net/gh/gmshelf/seraph";
 const rosePetals = [];
 const landedRosePetals = new Set();
@@ -2957,6 +3943,118 @@ function showCurrentPage() {
     }
 }
 
+function applyDockPosition(position, save = true) {
+    const allowedPositions = new Set(["top", "bottom", "left", "right"]);
+    const nextPosition = allowedPositions.has(position) ? position : "bottom";
+    navigationDock.dataset.dockPosition = nextPosition;
+    document.body.dataset.dockPosition = nextPosition;
+    navigationBar.style.removeProperty("--navigation-expanded-width");
+    navigationBar.style.removeProperty("--navigation-expanded-height");
+    dockPosButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.dockPos === nextPosition));
+    });
+    if (welcomeScreenPreview) {
+        welcomeScreenPreview.dataset.previewPos = nextPosition;
+    }
+    if (save) {
+        localStorage.setItem(DOCK_POSITION_KEY, nextPosition);
+    }
+}
+
+function buildWelcomeThemeButtons() {
+    if (!welcomeThemeGrid || welcomeThemeGrid.childElementCount > 0) {
+        return;
+    }
+    const swatches = {
+        velvet: "linear-gradient(135deg, #16070d 45%, #ff9db5 55%)",
+        light: "linear-gradient(135deg, #fff7f9 45%, #c1325b 55%)",
+        delphinium: "linear-gradient(135deg, #080f24 45%, #94b5ff 55%)",
+        aurora: "linear-gradient(135deg, #071a1a 45%, #76e6c6 55%)",
+        ember: "linear-gradient(135deg, #1b1008 45%, #ffc16b 55%)",
+        nocturne: "linear-gradient(135deg, #130b20 45%, #d1a2ff 55%)",
+        sakura: "linear-gradient(135deg, #fff3f6 45%, #e05780 55%)",
+        matcha: "linear-gradient(135deg, #0c1610 45%, #95d5a6 55%)",
+        cyber: "linear-gradient(135deg, #090d16 45%, #38f2ff 55%)",
+        sunset: "linear-gradient(135deg, #190a18 45%, #ff8a75 55%)"
+    };
+    themeChoices.forEach((input) => {
+        const label = input.closest(".theme-choice");
+        const title = label?.querySelector("strong")?.textContent || input.value;
+        const subtitle = label?.querySelector("small")?.textContent || "";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "welcome-theme-button";
+        button.dataset.welcomeTheme = input.value;
+        button.setAttribute("aria-pressed", String(input.checked));
+
+        const swatch = document.createElement("span");
+        swatch.className = "theme-swatch";
+        swatch.setAttribute("aria-hidden", "true");
+        if (swatches[input.value]) {
+            swatch.style.background = swatches[input.value];
+        }
+
+        const textWrap = document.createElement("span");
+        textWrap.className = "theme-label";
+        const strong = document.createElement("strong");
+        strong.textContent = title;
+        textWrap.append(strong);
+        if (subtitle) {
+            const small = document.createElement("small");
+            small.textContent = subtitle;
+            textWrap.append(small);
+        }
+
+        button.append(swatch, textWrap);
+        button.addEventListener("click", () => {
+            input.checked = true;
+            applyTheme(input.value);
+        });
+        welcomeThemeGrid.append(button);
+    });
+}
+
+function setWelcomeStep(step) {
+    currentWelcomeStep = Math.max(0, Math.min(welcomeSteps.length - 1, step));
+    welcomeSteps.forEach((panel, index) => {
+        panel.hidden = index !== currentWelcomeStep;
+        panel.classList.toggle("is-active", index === currentWelcomeStep);
+    });
+    welcomeDots.forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === currentWelcomeStep);
+    });
+    if (welcomeBackButton) {
+        welcomeBackButton.hidden = currentWelcomeStep === 0;
+    }
+    if (welcomeNextButton) {
+        if (currentWelcomeStep === 0) {
+            welcomeNextButton.textContent = "Get started";
+        } else if (currentWelcomeStep === welcomeSteps.length - 1) {
+            welcomeNextButton.textContent = "Finish";
+        } else {
+            welcomeNextButton.textContent = "Next";
+        }
+    }
+}
+
+function openWelcomeModal() {
+    if (!welcomeOverlay) {
+        return;
+    }
+    buildWelcomeThemeButtons();
+    setWelcomeStep(0);
+    welcomeOverlay.hidden = false;
+    welcomeNextButton?.focus();
+}
+
+function closeWelcomeModal() {
+    if (!welcomeOverlay) {
+        return;
+    }
+    welcomeOverlay.hidden = true;
+    localStorage.setItem(ONBOARDED_KEY, "true");
+}
+
 function applyTheme(theme) {
     document.body.dataset.theme = theme;
     const siteName = theme === "delphinium" ? "Delphinium" : "Velvet";
@@ -2966,6 +4064,9 @@ function applyTheme(theme) {
     });
     siteInitialElements.forEach((element) => {
         element.textContent = siteName[0];
+    });
+    document.querySelectorAll("[data-welcome-theme]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.welcomeTheme === theme));
     });
     wrapHomeTitleLetters();
     refreshAmbientBgColors();
@@ -3248,6 +4349,9 @@ function positionLandedPetal(petal, fallingPetal = petal) {
 function restartRosePetal(petal) {
     petalLayer.append(petal);
     petal.classList.remove("is-landed", "is-falling");
+    petal.style.translate = "";
+    delete petal.dataset.driftX;
+    delete petal.dataset.driftY;
     positionFallingPetal(petal);
     petal.dataset.state = "falling";
     petal.hidden = true;
@@ -4002,8 +5106,14 @@ mediaBackButton.addEventListener("click", () => {
     mainContent.classList.remove("media-viewer-mode");
 });
 navigationToggle.addEventListener("click", () => {
+    const isVertical = navigationDock.dataset.dockPosition === "left" || navigationDock.dataset.dockPosition === "right";
     if (!navigationDock.classList.contains("is-minimized")) {
-        navigationBar.style.setProperty("--navigation-expanded-width", `${navigationBar.getBoundingClientRect().width}px`);
+        const rect = navigationBar.getBoundingClientRect();
+        if (isVertical) {
+            navigationBar.style.setProperty("--navigation-expanded-height", `${rect.height}px`);
+        } else {
+            navigationBar.style.setProperty("--navigation-expanded-width", `${rect.width}px`);
+        }
     }
     const minimized = navigationDock.classList.toggle("is-minimized");
     const label = minimized ? "Expand navigation" : "Minimize navigation";
@@ -4012,10 +5122,33 @@ navigationToggle.addEventListener("click", () => {
     navigationToggle.title = label;
 });
 navigationBar.addEventListener("transitionend", (event) => {
-    if (event.propertyName === "width" && !navigationDock.classList.contains("is-minimized")) {
+    if ((event.propertyName === "width" || event.propertyName === "height") && !navigationDock.classList.contains("is-minimized")) {
         navigationBar.style.removeProperty("--navigation-expanded-width");
+        navigationBar.style.removeProperty("--navigation-expanded-height");
     }
 });
+dockPosButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        applyDockPosition(button.dataset.dockPos);
+    });
+});
+welcomeAtmoButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        updateAmbientBg(button.dataset.welcomeAtmo, ambientBgIntensity);
+    });
+});
+welcomeBackButton?.addEventListener("click", () => {
+    setWelcomeStep(currentWelcomeStep - 1);
+});
+welcomeNextButton?.addEventListener("click", () => {
+    if (currentWelcomeStep >= welcomeSteps.length - 1) {
+        closeWelcomeModal();
+    } else {
+        setWelcomeStep(currentWelcomeStep + 1);
+    }
+});
+welcomeSkipButton?.addEventListener("click", closeWelcomeModal);
+welcomeReplayButton?.addEventListener("click", openWelcomeModal);
 homeSearchForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const query = homeSearchInput.value.trim();
@@ -4079,10 +5212,19 @@ function updateJellyIntensity(value, save = true) {
     const rootStyle = document.documentElement.style;
     if (jellyIntensityInput) {
         jellyIntensityInput.value = String(intensity);
+        jellyIntensityInput.style.setProperty("--slider-progress", `${intensity}%`);
     }
     if (jellyIntensityValue) {
         jellyIntensityValue.value = `${intensity}%`;
         jellyIntensityValue.textContent = `${intensity}%`;
+    }
+    if (welcomeJellyIntensityInput) {
+        welcomeJellyIntensityInput.value = String(intensity);
+        welcomeJellyIntensityInput.style.setProperty("--slider-progress", `${intensity}%`);
+    }
+    if (welcomeJellyIntensityValue) {
+        welcomeJellyIntensityValue.value = `${intensity}%`;
+        welcomeJellyIntensityValue.textContent = `${intensity}%`;
     }
 
     document.body.dataset.jelly = intensity === 0 ? "off" : "on";
@@ -4101,7 +5243,7 @@ function updateJellyIntensity(value, save = true) {
     }
 }
 
-const jellyPopSelector = ".game-card, .game-play, .game-action, .game-favorite, .bottom-bar-link, .navigation-toggle, .social-link, .home-search button, .proxy-button, .theme-choice, .chat-send-button, .petal-options input";
+const jellyPopSelector = ".game-card, .game-play, .game-action, .game-favorite, .bottom-bar-link, .navigation-toggle, .social-link, .home-search button, .proxy-button, .theme-choice, .chat-send-button, .dock-pos-button, .welcome-replay-button, .welcome-atmo-button, .welcome-theme-button, .welcome-primary, .welcome-secondary";
 
 function triggerJellyPop(element) {
     if (!element || document.body.dataset.jelly === "off") {
@@ -4123,7 +5265,7 @@ function triggerJellyPop(element) {
     }
 }
 
-// Lightweight live canvas background (Rain, Fireflies, Aurora waves)
+// Lightweight live canvas background (Rain, Rain & Trees, Fireflies, Aurora waves)
 const ambientBgCtx = ambientBgCanvas?.getContext("2d", { alpha: true }) || null;
 let ambientBgMode = "rain";
 let ambientBgIntensity = 60;
@@ -4133,15 +5275,85 @@ let ambientBgHeight = 0;
 let ambientBgDpr = 1;
 let ambientBgAccent = "#ff9db5";
 let ambientBgAccentDark = "#a92d4e";
+let ambientBgBackground = "#16070d";
+let ambientBgPanel = "#260d17";
+let ambientBgIsLight = false;
 let ambientBgParticles = [];
 let ambientBgRipples = [];
+let ambientBgTrees = [];
 let ambientBgTime = 0;
 let ambientBgLastTime = 0;
+let ambientBgWind = 0.22;
+let ambientBgThunder = 0;
+let ambientBgThunderNext = 5 + Math.random() * 7;
+let ambientBgThunderFollowup = 0;
+let ambientBgThunderBolt = null;
+const ambientCursor = {
+    x: -9999,
+    y: -9999,
+    vx: 0,
+    vy: 0,
+    lastX: null,
+    lastY: null,
+    lastTime: 0,
+    active: false,
+    auroraX: 0,
+    auroraY: 0
+};
 
-function refreshAmbientBgColors() {
+function parseHexColor(color) {
+    const hex = color.trim().replace("#", "");
+    if (hex.length === 3) {
+        return [
+            parseInt(hex[0] + hex[0], 16),
+            parseInt(hex[1] + hex[1], 16),
+            parseInt(hex[2] + hex[2], 16)
+        ];
+    }
+    if (hex.length >= 6) {
+        return [
+            parseInt(hex.slice(0, 2), 16),
+            parseInt(hex.slice(2, 4), 16),
+            parseInt(hex.slice(4, 6), 16)
+        ];
+    }
+    return [22, 7, 13];
+}
+
+function mixRgb(a, b, t) {
+    return [
+        Math.round(a[0] + (b[0] - a[0]) * t),
+        Math.round(a[1] + (b[1] - a[1]) * t),
+        Math.round(a[2] + (b[2] - a[2]) * t)
+    ];
+}
+
+function rgbString(rgb, alpha = 1) {
+    return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
+}
+
+function createSeededRandom(seed) {
+    let state = seed >>> 0;
+    return () => {
+        state = (state + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function refreshAmbientBgColors(rebakeTrees = true) {
     const styles = getComputedStyle(document.body);
     ambientBgAccent = styles.getPropertyValue("--accent").trim() || "#ff9db5";
     ambientBgAccentDark = styles.getPropertyValue("--accent-dark").trim() || "#a92d4e";
+    ambientBgBackground = styles.getPropertyValue("--background").trim() || "#16070d";
+    ambientBgPanel = styles.getPropertyValue("--panel").trim() || "#260d17";
+    const bgRgb = parseHexColor(ambientBgBackground);
+    const luminance = (0.2126 * bgRgb[0] + 0.7152 * bgRgb[1] + 0.0722 * bgRgb[2]) / 255;
+    ambientBgIsLight = luminance > 0.52;
+    if (rebakeTrees && ambientBgMode === "rain-trees" && ambientBgWidth > 0 && ambientBgHeight > 0) {
+        seedAmbientBgTrees();
+    }
 }
 
 function resizeAmbientBg() {
@@ -4157,18 +5369,579 @@ function resizeAmbientBg() {
     seedAmbientBgParticles();
 }
 
+function getTreePalette() {
+    const bg = parseHexColor(ambientBgBackground);
+    const panel = parseHexColor(ambientBgPanel);
+    const accent = parseHexColor(ambientBgAccent);
+    const accentDark = parseHexColor(ambientBgAccentDark);
+    if (ambientBgIsLight) {
+        return {
+            barkDeep: rgbString(mixRgb(accentDark, [28, 18, 28], 0.55), 0.72),
+            barkMid: rgbString(mixRgb(accentDark, [48, 32, 46], 0.35), 0.62),
+            barkRim: rgbString(accent, 0.24),
+            leafBack: rgbString(mixRgb(accentDark, bg, 0.32), 0.36),
+            leafMid: rgbString(mixRgb(accentDark, [36, 22, 34], 0.38), 0.46),
+            leafFront: rgbString(mixRgb(accentDark, [20, 12, 22], 0.55), 0.52),
+            leafRim: rgbString(accent, 0.32)
+        };
+    }
+    return {
+        barkDeep: rgbString(mixRgb(bg, [5, 3, 6], 0.45), 0.92),
+        barkMid: rgbString(mixRgb(panel, accentDark, 0.22), 0.78),
+        barkRim: rgbString(accent, 0.22),
+        leafBack: rgbString(mixRgb(bg, accentDark, 0.32), 0.52),
+        leafMid: rgbString(mixRgb(bg, accentDark, 0.16), 0.68),
+        leafFront: rgbString(mixRgb(bg, [4, 2, 5], 0.5), 0.78),
+        leafRim: rgbString(accent, 0.22)
+    };
+}
+
+function traceTaperedBranch(ctx, pts, rStart, rEnd) {
+    const leftSide = [];
+    const rightSide = [];
+    const count = pts.length;
+    for (let i = 0; i < count; i += 1) {
+        const prev = pts[Math.max(0, i - 1)];
+        const next = pts[Math.min(count - 1, i + 1)];
+        const dx = next.x - prev.x;
+        const dy = next.y - prev.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const t = i / Math.max(count - 1, 1);
+        const radius = rStart + (rEnd - rStart) * Math.pow(t, 0.85);
+        leftSide.push({ x: pts[i].x + nx * radius, y: pts[i].y + ny * radius });
+        rightSide.push({ x: pts[i].x - nx * radius, y: pts[i].y - ny * radius });
+    }
+    ctx.beginPath();
+    ctx.moveTo(leftSide[0].x, leftSide[0].y);
+    for (let i = 1; i < leftSide.length; i += 1) {
+        const prev = leftSide[i - 1];
+        const cur = leftSide[i];
+        ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + cur.x) * 0.5, (prev.y + cur.y) * 0.5);
+    }
+    const lastL = leftSide[leftSide.length - 1];
+    ctx.lineTo(lastL.x, lastL.y);
+    for (let i = rightSide.length - 1; i >= 0; i -= 1) {
+        const cur = rightSide[i];
+        const next = rightSide[Math.max(0, i - 1)];
+        ctx.quadraticCurveTo(cur.x, cur.y, (cur.x + next.x) * 0.5, (cur.y + next.y) * 0.5);
+    }
+    ctx.closePath();
+}
+
+function sampleCurveBranch(x0, y0, x1, y1, angle, length, curve, rand, steps = 8) {
+    const pts = [{ x: x0, y: y0 }];
+    let cx = x0;
+    let cy = y0;
+    let a = angle;
+    const stepLen = length / steps;
+    for (let i = 1; i <= steps; i += 1) {
+        const t = i / steps;
+        a += curve * (0.4 + t * 0.9) + (rand() - 0.5) * 0.14;
+        cx += Math.cos(a) * stepLen;
+        cy += Math.sin(a) * stepLen;
+        if (i === steps && x1 !== null && y1 !== null) {
+            pts.push({ x: (cx + x1) * 0.5, y: (cy + y1) * 0.5 });
+        } else {
+            pts.push({ x: cx, y: cy });
+        }
+    }
+    return { pts, endAngle: a };
+}
+
+function paintLeafCluster(ctx, x, y, rx, ry, density, dir, palette, rand) {
+    const layers = [
+        { color: palette.leafBack, scale: 1.15, count: Math.round(density * 0.55), offsetY: -ry * 0.12 },
+        { color: palette.leafMid, scale: 1.0, count: Math.round(density * 0.75), offsetY: 0 },
+        { color: palette.leafFront, scale: 0.78, count: Math.round(density * 0.55), offsetY: ry * 0.14 }
+    ];
+    layers.forEach((layer) => {
+        ctx.fillStyle = layer.color;
+        for (let i = 0; i < layer.count; i += 1) {
+            const ang = rand() * Math.PI * 2;
+            const dist = Math.pow(rand(), 0.62);
+            const lx = x + Math.cos(ang) * rx * dist * layer.scale;
+            const ly = y + layer.offsetY + Math.sin(ang) * ry * dist * layer.scale;
+            const leafLen = (7 + rand() * 14) * (0.72 + (1 - dist) * 0.48);
+            const leafWid = leafLen * (0.38 + rand() * 0.24);
+            const rot = Math.atan2(ly - y, lx - x) + (rand() - 0.5) * 1.4;
+            ctx.beginPath();
+            ctx.ellipse(lx, ly, leafLen, leafWid, rot, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    });
+
+    // Subtle rain-lit leaf highlights facing the open center sky
+    ctx.fillStyle = palette.leafRim;
+    const rimCount = Math.max(6, Math.round(density * 0.22));
+    for (let i = 0; i < rimCount; i += 1) {
+        const ang = (dir === 1 ? -0.9 : Math.PI - 0.9) + (rand() - 0.5) * 1.9;
+        const dist = 0.38 + rand() * 0.52;
+        const lx = x + Math.cos(ang) * rx * dist;
+        const ly = y - ry * 0.18 + Math.sin(ang) * ry * dist * 0.7;
+        const leafLen = 6 + rand() * 9;
+        ctx.beginPath();
+        ctx.ellipse(lx, ly, leafLen, leafLen * 0.34, ang + 0.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawBarkAndBranch(ctx, pts, rStart, rEnd, dir, palette, rand, addRidges = false) {
+    traceTaperedBranch(ctx, pts, rStart, rEnd);
+    ctx.fillStyle = palette.barkDeep;
+    ctx.fill();
+
+    // Subtle inner sky-facing rim highlight
+    ctx.strokeStyle = palette.barkRim;
+    ctx.lineWidth = Math.max(0.8, rStart * 0.08);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i += 1) {
+        const t = i / Math.max(pts.length - 1, 1);
+        const r = (rStart + (rEnd - rStart) * t) * 0.86;
+        const px = pts[i].x + dir * r;
+        const py = pts[i].y - r * 0.22;
+        if (i === 0) {
+            ctx.moveTo(px, py);
+        } else {
+            ctx.lineTo(px, py);
+        }
+    }
+    ctx.stroke();
+
+    // Subtle curved bark grain ridges on the heavy main trunk
+    if (addRidges) {
+        ctx.strokeStyle = palette.barkMid;
+        ctx.lineCap = "round";
+        for (let r = 0; r < 6; r += 1) {
+            const offset = -0.68 + r * 0.27;
+            ctx.lineWidth = Math.max(1, rStart * (0.04 + rand() * 0.04));
+            ctx.beginPath();
+            for (let i = 0; i < pts.length; i += 1) {
+                const t = i / Math.max(pts.length - 1, 1);
+                const rad = rStart + (rEnd - rStart) * Math.pow(t, 0.85);
+                const px = pts[i].x + offset * rad + Math.sin(t * 7 + r) * 3;
+                const py = pts[i].y;
+                if (i === 0) {
+                    ctx.moveTo(px, py);
+                } else {
+                    ctx.lineTo(px, py);
+                }
+            }
+            ctx.stroke();
+        }
+    }
+}
+
+function buildBigTree(side, palette) {
+    const W = ambientBgWidth;
+    const H = ambientBgHeight;
+    const dpr = ambientBgDpr;
+    const dir = side === "left" ? 1 : -1;
+    const rand = createSeededRandom(side === "left" ? 419283 : 982731);
+    const scale = Math.max(0.65, Math.min(1.22, Math.min(W, H * 1.38) / 900));
+
+    // Anchor off-edge slightly so each tree looks massive & natural
+    const baseX = side === "left" ? Math.max(-20, W * 0.02 - 10) : Math.min(W + 20, W * 0.98 + 10);
+    const baseY = H + 28;
+    const trunkH = H * (0.86 + rand() * 0.08);
+    const trunkR = 64 * scale;
+
+    const trunkCanvas = document.createElement("canvas");
+    trunkCanvas.width = Math.max(1, Math.round(W * dpr));
+    trunkCanvas.height = Math.max(1, Math.round(H * dpr));
+    const tCtx = trunkCanvas.getContext("2d");
+    tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Sweeping curved main trunk reaching upward and gently inward
+    const trunkPts = [];
+    const steps = 12;
+    for (let i = 0; i <= steps; i += 1) {
+        const t = i / steps;
+        const lean = dir * (Math.pow(t, 1.35) * W * 0.068 + Math.sin(t * Math.PI * 1.3) * 14 * scale);
+        trunkPts.push({
+            x: baseX + lean,
+            y: baseY - t * trunkH
+        });
+    }
+
+    // Root flares gripping the bottom edge
+    for (let f = 0; f < 4; f += 1) {
+        const angle = (f - 1.2) * 0.34 + (dir === 1 ? 0.3 : Math.PI - 0.3);
+        const rootPts = [
+            { x: baseX + Math.cos(angle) * trunkR * 0.1, y: baseY - trunkH * (0.1 + rand() * 0.08) },
+            { x: baseX + Math.cos(angle) * trunkR * 0.72, y: baseY - trunkH * 0.03 },
+            { x: baseX + Math.cos(angle) * trunkR * (1.45 + rand() * 0.65), y: baseY + 12 }
+        ];
+        drawBarkAndBranch(tCtx, rootPts, trunkR * 0.36, trunkR * 0.08, dir, palette, rand);
+    }
+
+    drawBarkAndBranch(tCtx, trunkPts, trunkR, trunkR * 0.24, dir, palette, rand, true);
+
+    // Articulated swaying bough groups anchored along the trunk
+    const boughs = [];
+    const limbSpecs = [
+        { t: 0.34, angle: dir === 1 ? -0.34 : Math.PI + 0.34, len: 230, r: 22, curve: -dir * 0.06, droop: 0.14, flex: 0.032 },
+        { t: 0.50, angle: dir === 1 ? -0.42 : Math.PI + 0.42, len: 310, r: 26, curve: dir * 0.05, droop: 0.16, flex: 0.038 },
+        { t: 0.66, angle: dir === 1 ? -0.28 : Math.PI + 0.28, len: 350, r: 24, curve: dir * 0.08, droop: 0.18, flex: 0.044 },
+        { t: 0.80, angle: dir === 1 ? -0.52 : Math.PI + 0.52, len: 300, r: 20, curve: dir * 0.09, droop: 0.14, flex: 0.05 },
+        { t: 0.94, angle: dir === 1 ? -0.78 : Math.PI + 0.78, len: 240, r: 16, curve: dir * 0.11, droop: 0.1, flex: 0.055 }
+    ];
+
+    // Allocate a compact offscreen canvas weighted toward the inward growth direction
+    const treeDpr = 1;
+    limbSpecs.forEach((spec, index) => {
+        const idx = Math.min(trunkPts.length - 1, Math.round(spec.t * (trunkPts.length - 1)));
+        const pivot = trunkPts[idx];
+        const boughLen = spec.len * scale * (0.9 + rand() * 0.2);
+
+        const margin = Math.round(boughLen * 0.55);
+        const reachX = Math.round(boughLen * 1.38);
+        const width = reachX + margin;
+        const height = Math.round(boughLen * 1.58);
+        const originX = dir === 1 ? margin : reachX;
+        const originY = Math.round(boughLen * 1.16);
+        const bCanvas = document.createElement("canvas");
+        bCanvas.width = Math.max(120, width * treeDpr);
+        bCanvas.height = Math.max(120, height * treeDpr);
+        const bCtx = bCanvas.getContext("2d");
+        bCtx.setTransform(treeDpr, 0, 0, treeDpr, 0, 0);
+        bCtx.translate(originX, originY);
+
+        // Primary arching limb
+        const primary = sampleCurveBranch(0, 0, null, null, spec.angle, boughLen, spec.curve, rand, 9);
+        drawBarkAndBranch(bCtx, primary.pts, spec.r * scale, Math.max(3, spec.r * 0.22 * scale), dir, palette, rand);
+
+        // Secondary & weeping tertiary twigs
+        const foliageSpots = [];
+        for (let i = 2; i < primary.pts.length; i += 1) {
+            const p = primary.pts[i];
+            const ratio = i / (primary.pts.length - 1);
+            const subCount = i === primary.pts.length - 1 ? 2 : (rand() < 0.72 ? 1 : 0);
+            for (let s = 0; s < subCount; s += 1) {
+                const branchDir = s === 0 ? (rand() < 0.5 ? -1 : 1) : -1;
+                const subAngle = primary.endAngle + branchDir * (0.4 + rand() * 0.52);
+                const subLen = boughLen * (0.28 + rand() * 0.26) * (0.7 + ratio * 0.4);
+                const sub = sampleCurveBranch(p.x, p.y, null, null, subAngle, subLen, dir * (rand() - 0.35) * 0.09, rand, 6);
+                const subR = Math.max(2.2, spec.r * (0.48 - ratio * 0.2) * scale);
+                drawBarkAndBranch(bCtx, sub.pts, subR, Math.max(1.2, subR * 0.22), dir, palette, rand);
+
+                // Delicate weeping twig hanging slightly down from the tip
+                const tip = sub.pts[sub.pts.length - 1];
+                const twigLen = (34 + rand() * 44) * scale;
+                bCtx.strokeStyle = palette.barkDeep;
+                bCtx.lineWidth = Math.max(1, 1.5 * scale);
+                bCtx.beginPath();
+                bCtx.moveTo(tip.x, tip.y);
+                bCtx.quadraticCurveTo(
+                    tip.x + dir * (10 + rand() * 14) * scale,
+                    tip.y + twigLen * 0.55,
+                    tip.x + dir * (18 + rand() * 20) * scale,
+                    tip.y + twigLen
+                );
+                bCtx.stroke();
+
+                foliageSpots.push({
+                    x: tip.x,
+                    y: tip.y,
+                    rx: (48 + rand() * 46) * scale,
+                    ry: (32 + rand() * 34) * scale,
+                    density: Math.round(38 + rand() * 24)
+                });
+            }
+        }
+
+        // Crown puff along the tip of the main limb
+        const limbTip = primary.pts[primary.pts.length - 1];
+        foliageSpots.push({
+            x: limbTip.x,
+            y: limbTip.y,
+            rx: (68 + rand() * 42) * scale,
+            ry: (44 + rand() * 32) * scale,
+            density: 58
+        });
+
+        // Paint lush multi-layered leaf sprays onto the bough canvas
+        foliageSpots.forEach((spot) => {
+            paintLeafCluster(bCtx, spot.x, spot.y, spot.rx, spot.ry, spot.density, dir, palette, rand);
+        });
+
+        boughs.push({
+            canvas: bCanvas,
+            pivotX: pivot.x,
+            pivotY: pivot.y,
+            originX,
+            originY,
+            width,
+            height,
+            flex: spec.flex,
+            speed: 0.72 + rand() * 0.45,
+            phase: index * 1.15 + rand() * 1.4,
+            tipOffsetX: Math.cos(spec.angle) * boughLen * 0.65,
+            tipOffsetY: Math.sin(spec.angle) * boughLen * 0.65,
+            cursorAngle: 0
+        });
+    });
+
+    // Subtle secondary crown canopy peeking right off the top outer corner
+    paintLeafCluster(
+        tCtx,
+        side === "left" ? 36 * scale : W - 36 * scale,
+        Math.max(10, H * 0.08),
+        130 * scale,
+        92 * scale,
+        92,
+        dir,
+        palette,
+        rand
+    );
+
+    return {
+        side,
+        dir,
+        trunkCanvas,
+        boughs
+    };
+}
+
+function seedAmbientBgTrees() {
+    if (ambientBgWidth <= 0 || ambientBgHeight <= 0) {
+        ambientBgTrees = [];
+        return;
+    }
+    const palette = getTreePalette();
+    ambientBgTrees = [
+        buildBigTree("left", palette),
+        buildBigTree("right", palette)
+    ];
+}
+
+function spawnThunderBolt() {
+    const startX = ambientBgWidth * (0.2 + Math.random() * 0.6);
+    const endY = ambientBgHeight * (0.48 + Math.random() * 0.28);
+    const segments = 9 + Math.floor(Math.random() * 5);
+    const points = [{ x: startX, y: -10 }];
+    const forks = [];
+    let x = startX;
+    let y = -10;
+    const stepY = endY / segments;
+    for (let i = 1; i <= segments; i += 1) {
+        x += (Math.random() - 0.5) * 72;
+        y += stepY * (0.75 + Math.random() * 0.5);
+        points.push({ x, y });
+        if (i >= 2 && i <= segments - 2 && forks.length < 2 && Math.random() < 0.36) {
+            const forkPts = [{ x, y }];
+            let fx = x;
+            let fy = y;
+            const forkDir = Math.random() < 0.5 ? -1 : 1;
+            for (let f = 0; f < 4; f += 1) {
+                fx += forkDir * (14 + Math.random() * 28);
+                fy += 24 + Math.random() * 34;
+                forkPts.push({ x: fx, y: fy });
+            }
+            forks.push(forkPts);
+        }
+    }
+    return { points, forks };
+}
+
+function updateAndDrawThunder(dt, strength) {
+    ambientBgThunderNext -= dt;
+    if (ambientBgThunderFollowup > 0) {
+        ambientBgThunderFollowup -= dt;
+        if (ambientBgThunderFollowup <= 0) {
+            ambientBgThunder = Math.max(ambientBgThunder, 0.35 + Math.random() * 0.38);
+        }
+    } else if (ambientBgThunderNext <= 0) {
+        ambientBgThunder = 0.58 + Math.random() * 0.42;
+        ambientBgThunderBolt = spawnThunderBolt();
+        if (Math.random() < 0.48) {
+            ambientBgThunderFollowup = 0.13 + Math.random() * 0.1;
+        }
+        ambientBgThunderNext = 7.5 + Math.random() * 11;
+    }
+
+    if (ambientBgThunder <= 0.004) {
+        ambientBgThunder = 0;
+        ambientBgThunderBolt = null;
+        return;
+    }
+
+    const flash = ambientBgThunder;
+    const flashOpacity = (0.09 + strength * 0.08) * flash;
+
+    // Transparent sheet-lightning wash across the upper sky
+    const flashGrad = ambientBgCtx.createLinearGradient(0, 0, 0, ambientBgHeight * 0.85);
+    flashGrad.addColorStop(0, ambientBgIsLight ? "#ffffff" : ambientBgAccent);
+    flashGrad.addColorStop(0.55, ambientBgAccent);
+    flashGrad.addColorStop(1, "transparent");
+    ambientBgCtx.fillStyle = flashGrad;
+    ambientBgCtx.globalAlpha = flashOpacity;
+    ambientBgCtx.fillRect(0, 0, ambientBgWidth, ambientBgHeight);
+
+    // Translucent distant jagged bolt
+    if (ambientBgThunderBolt) {
+        const drawPath = (pts) => {
+            ambientBgCtx.beginPath();
+            ambientBgCtx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 1; i < pts.length; i += 1) {
+                ambientBgCtx.lineTo(pts[i].x, pts[i].y);
+            }
+            ambientBgCtx.stroke();
+        };
+
+        ambientBgCtx.lineCap = "round";
+        ambientBgCtx.lineJoin = "round";
+        ambientBgCtx.strokeStyle = ambientBgAccent;
+        ambientBgCtx.lineWidth = 7;
+        ambientBgCtx.globalAlpha = flash * 0.11;
+        drawPath(ambientBgThunderBolt.points);
+
+        ambientBgCtx.strokeStyle = ambientBgIsLight ? ambientBgAccentDark : "#ffffff";
+        ambientBgCtx.lineWidth = 1.6;
+        ambientBgCtx.globalAlpha = flash * 0.28;
+        drawPath(ambientBgThunderBolt.points);
+
+        ambientBgCtx.lineWidth = 1;
+        ambientBgCtx.globalAlpha = flash * 0.18;
+        ambientBgThunderBolt.forks.forEach(drawPath);
+    }
+
+    ambientBgThunder = Math.max(0, ambientBgThunder - dt * 2.05);
+}
+
+function drawRainDropsAndRipples(dt, strength, layerFilter = null) {
+    // Variable wind pushes rain faster and steeper during gusts
+    const speedMult = 0.82 + ambientBgWind * 0.95;
+    const slant = 0.08 + ambientBgWind * 0.36;
+    const lenMult = 0.85 + ambientBgWind * 0.72;
+    const cursorSpeed = Math.hypot(ambientCursor.vx, ambientCursor.vy);
+    const umbrellaRadius = 112;
+
+    if ((layerFilter === null || layerFilter === 1) && ambientCursor.active) {
+        // Subtle air-pocket halo where the cursor parts the rain
+        const haloGrad = ambientBgCtx.createRadialGradient(
+            ambientCursor.x, ambientCursor.y, 4,
+            ambientCursor.x, ambientCursor.y, umbrellaRadius
+        );
+        haloGrad.addColorStop(0, ambientBgAccent);
+        haloGrad.addColorStop(1, "transparent");
+        ambientBgCtx.fillStyle = haloGrad;
+        ambientBgCtx.globalAlpha = (0.032 + Math.min(cursorSpeed / 2200, 0.04)) * strength;
+        ambientBgCtx.beginPath();
+        ambientBgCtx.arc(ambientCursor.x, ambientCursor.y, umbrellaRadius, 0, Math.PI * 2);
+        ambientBgCtx.fill();
+
+        // Moving quickly through rain kicks off tiny splash ripples along the cursor
+        if (cursorSpeed > 320 && ambientBgRipples.length < 28 && Math.random() < Math.min(0.45, cursorSpeed / 1600)) {
+            ambientBgRipples.push({
+                x: ambientCursor.x + (Math.random() - 0.5) * 34,
+                y: ambientCursor.y + (Math.random() - 0.5) * 26,
+                r: 1.5,
+                maxR: 10 + Math.random() * 14,
+                alpha: 0.24 * strength
+            });
+        }
+    }
+
+    ambientBgCtx.strokeStyle = ambientBgAccent;
+    ambientBgCtx.lineWidth = layerFilter === 0 ? 0.9 : 1.15;
+    ambientBgCtx.lineCap = "round";
+    for (let i = 0; i < ambientBgParticles.length; i += 1) {
+        const drop = ambientBgParticles[i];
+        if (layerFilter !== null && drop.layer !== layerFilter) {
+            continue;
+        }
+        const vSpeed = drop.speed * speedMult;
+        const streakLen = drop.len * lenMult;
+        drop.y += vSpeed * dt;
+        drop.x += vSpeed * slant * dt;
+
+        // Cursor parts raindrops smoothly around an invisible umbrella
+        if (ambientCursor.active) {
+            const dx = drop.x - ambientCursor.x;
+            const dy = drop.y - ambientCursor.y;
+            const dist = Math.hypot(dx, dy);
+            const radius = layerFilter === 0 ? umbrellaRadius * 0.72 : umbrellaRadius;
+            if (dist < radius && dist > 1) {
+                const force = Math.pow(1 - dist / radius, 1.5);
+                const pushDir = dx >= 0 ? 1 : -1;
+                drop.x += (pushDir * 240 + ambientCursor.vx * 0.26) * force * dt;
+                drop.y += ambientCursor.vy * 0.1 * force * dt;
+                // Tiny splash sparkle when a foreground drop hits the top edge of the cursor
+                if ((layerFilter === null || layerFilter === 1) && dy < 0 && dist < 44 && ambientBgRipples.length < 28 && Math.random() < 0.08) {
+                    ambientBgRipples.push({
+                        x: drop.x,
+                        y: drop.y,
+                        r: 1,
+                        maxR: 7 + Math.random() * 6,
+                        alpha: 0.26 * strength
+                    });
+                }
+            }
+        }
+
+        if (drop.y > ambientBgHeight || drop.x > ambientBgWidth + 60) {
+            if (ambientBgRipples.length < 22 && drop.y > ambientBgHeight && Math.random() < 0.32) {
+                ambientBgRipples.push({
+                    x: Math.max(0, Math.min(ambientBgWidth, drop.x)),
+                    y: ambientBgHeight - 6 - Math.random() * 24,
+                    r: 1,
+                    maxR: 12 + Math.random() * 14,
+                    alpha: (0.26 + ambientBgThunder * 0.14) * strength
+                });
+            }
+            drop.y = -streakLen - Math.random() * 80;
+            drop.x = (Math.random() * 1.45 - 0.38) * ambientBgWidth;
+        }
+        ambientBgCtx.globalAlpha = Math.min(0.65, drop.alpha * (0.55 + strength * 0.45) + ambientBgThunder * 0.14);
+        ambientBgCtx.beginPath();
+        ambientBgCtx.moveTo(drop.x, drop.y);
+        ambientBgCtx.lineTo(drop.x - streakLen * slant, drop.y - streakLen);
+        ambientBgCtx.stroke();
+    }
+    if (layerFilter === null || layerFilter === 1) {
+        for (let i = ambientBgRipples.length - 1; i >= 0; i -= 1) {
+            const ripple = ambientBgRipples[i];
+            ripple.r += 34 * dt;
+            ripple.alpha -= 0.42 * dt;
+            if (ripple.alpha <= 0 || ripple.r >= ripple.maxR) {
+                ambientBgRipples.splice(i, 1);
+                continue;
+            }
+            ambientBgCtx.globalAlpha = ripple.alpha;
+            ambientBgCtx.beginPath();
+            ambientBgCtx.ellipse(ripple.x, ripple.y, ripple.r, ripple.r * 0.32, 0, 0, Math.PI * 2);
+            ambientBgCtx.stroke();
+        }
+    }
+}
+
 function seedAmbientBgParticles() {
     ambientBgRipples = [];
+    ambientBgTrees = [];
+    ambientBgThunder = 0;
+    ambientBgThunderFollowup = 0;
+    ambientBgThunderBolt = null;
+    ambientBgThunderNext = 4.5 + Math.random() * 7;
     const density = ambientBgIntensity / 100;
-    if (ambientBgMode === "rain") {
-        const count = Math.round(density * 110);
-        ambientBgParticles = Array.from({ length: count }, () => ({
-            x: Math.random() * ambientBgWidth,
-            y: Math.random() * ambientBgHeight,
-            len: 12 + Math.random() * 18,
-            speed: 520 + Math.random() * 380,
-            alpha: 0.14 + Math.random() * 0.24
-        }));
+    if (ambientBgMode === "rain" || ambientBgMode === "rain-trees") {
+        const count = Math.round(density * 120);
+        ambientBgParticles = Array.from({ length: count }, () => {
+            const isBack = ambientBgMode === "rain-trees" && Math.random() < 0.42;
+            return {
+                x: (Math.random() * 1.45 - 0.38) * ambientBgWidth,
+                y: Math.random() * ambientBgHeight,
+                len: isBack ? 9 + Math.random() * 12 : 12 + Math.random() * 18,
+                speed: isBack ? 390 + Math.random() * 240 : 520 + Math.random() * 380,
+                alpha: isBack ? 0.08 + Math.random() * 0.12 : 0.14 + Math.random() * 0.24,
+                layer: isBack ? 0 : 1
+            };
+        });
+        if (ambientBgMode === "rain-trees") {
+            seedAmbientBgTrees();
+        }
     } else if (ambientBgMode === "fireflies") {
         const count = Math.round(density * 52);
         ambientBgParticles = Array.from({ length: count }, () => ({
@@ -4204,55 +5977,115 @@ function drawAmbientBgFrame(now) {
     ambientBgTime += dt;
     const strength = ambientBgIntensity / 100;
 
+    // Smooth variable wind with periodic gusts for rain & trees
+    if (ambientBgMode === "rain" || ambientBgMode === "rain-trees") {
+        const breeze = 0.2 + 0.16 * Math.sin(ambientBgTime * 0.24) + 0.1 * Math.cos(ambientBgTime * 0.57 + 1.3);
+        const gustWave = Math.max(0, Math.sin(ambientBgTime * 0.13 - 0.8) * Math.sin(ambientBgTime * 0.41));
+        const targetWind = Math.max(0.08, Math.min(1, breeze + gustWave * 0.72));
+        ambientBgWind += (targetWind - ambientBgWind) * Math.min(1, dt * 1.4);
+    }
+
     ambientBgCtx.clearRect(0, 0, ambientBgWidth, ambientBgHeight);
 
     if (ambientBgMode === "rain") {
-        ambientBgCtx.strokeStyle = ambientBgAccent;
-        ambientBgCtx.lineWidth = 1.1;
-        ambientBgCtx.lineCap = "round";
-        for (let i = 0; i < ambientBgParticles.length; i += 1) {
-            const drop = ambientBgParticles[i];
-            drop.y += drop.speed * dt;
-            drop.x += drop.speed * 0.14 * dt;
-            if (drop.y > ambientBgHeight) {
-                if (ambientBgRipples.length < 18 && Math.random() < 0.32) {
-                    ambientBgRipples.push({
-                        x: Math.max(0, Math.min(ambientBgWidth, drop.x)),
-                        y: ambientBgHeight - 6 - Math.random() * 24,
-                        r: 1,
-                        maxR: 12 + Math.random() * 14,
-                        alpha: 0.28 * strength
-                    });
+        updateAndDrawThunder(dt, strength);
+        drawRainDropsAndRipples(dt, strength);
+        ambientBgCtx.globalAlpha = 1;
+    } else if (ambientBgMode === "rain-trees") {
+        // Distant thunder flash & bolt behind the forest silhouette
+        updateAndDrawThunder(dt, strength);
+
+        // Soft mist glow at the bottom horizon
+        const mistGrad = ambientBgCtx.createLinearGradient(0, ambientBgHeight * 0.52, 0, ambientBgHeight);
+        mistGrad.addColorStop(0, "transparent");
+        mistGrad.addColorStop(1, ambientBgAccent);
+        ambientBgCtx.fillStyle = mistGrad;
+        ambientBgCtx.globalAlpha = 0.07 + strength * 0.05 + ambientBgThunder * 0.08;
+        ambientBgCtx.fillRect(0, ambientBgHeight * 0.52, ambientBgWidth, ambientBgHeight * 0.48);
+
+        // Back rain behind the trees
+        drawRainDropsAndRipples(dt, strength, 0);
+
+        // Two large articulated framing trees with wind- & cursor-reactive boughs
+        const treeAlpha = 0.72 + strength * 0.18;
+        for (let t = 0; t < ambientBgTrees.length; t += 1) {
+            const tree = ambientBgTrees[t];
+            ambientBgCtx.globalAlpha = treeAlpha;
+            ambientBgCtx.drawImage(tree.trunkCanvas, 0, 0, ambientBgWidth, ambientBgHeight);
+            for (let b = 0; b < tree.boughs.length; b += 1) {
+                const bough = tree.boughs[b];
+                if (ambientCursor.active) {
+                    const boughX = bough.pivotX + bough.tipOffsetX;
+                    const boughY = bough.pivotY + bough.tipOffsetY;
+                    const dist = Math.hypot(ambientCursor.x - boughX, ambientCursor.y - boughY);
+                    if (dist < 220) {
+                        const influence = 1 - dist / 220;
+                        const push = Math.max(-0.14, Math.min(0.14, ambientCursor.vx * 0.00016 + (ambientCursor.x - boughX) * -0.00022)) * influence;
+                        bough.cursorAngle += (push - bough.cursorAngle) * Math.min(1, dt * 8);
+                    } else {
+                        bough.cursorAngle *= Math.max(0, 1 - dt * 3.2);
+                    }
+                } else {
+                    bough.cursorAngle *= Math.max(0, 1 - dt * 3.2);
                 }
-                drop.y = -drop.len - Math.random() * 60;
-                drop.x = Math.random() * ambientBgWidth - 40;
+                const windPush = ambientBgWind * bough.flex * (tree.side === "left" ? 1 : 0.78);
+                const sway = Math.sin(ambientBgTime * bough.speed + bough.phase) * bough.flex * (0.45 + ambientBgWind * 0.85);
+                const angle = windPush + sway + bough.cursorAngle;
+                ambientBgCtx.save();
+                ambientBgCtx.translate(bough.pivotX, bough.pivotY);
+                ambientBgCtx.rotate(angle);
+                ambientBgCtx.drawImage(bough.canvas, -bough.originX, -bough.originY, bough.width, bough.height);
+                ambientBgCtx.restore();
             }
-            ambientBgCtx.globalAlpha = drop.alpha * (0.55 + strength * 0.45);
-            ambientBgCtx.beginPath();
-            ambientBgCtx.moveTo(drop.x, drop.y);
-            ambientBgCtx.lineTo(drop.x - drop.len * 0.14, drop.y - drop.len);
-            ambientBgCtx.stroke();
         }
-        for (let i = ambientBgRipples.length - 1; i >= 0; i -= 1) {
-            const ripple = ambientBgRipples[i];
-            ripple.r += 34 * dt;
-            ripple.alpha -= 0.42 * dt;
-            if (ripple.alpha <= 0 || ripple.r >= ripple.maxR) {
-                ambientBgRipples.splice(i, 1);
-                continue;
-            }
-            ambientBgCtx.globalAlpha = ripple.alpha;
-            ambientBgCtx.beginPath();
-            ambientBgCtx.ellipse(ripple.x, ripple.y, ripple.r, ripple.r * 0.32, 0, 0, Math.PI * 2);
-            ambientBgCtx.stroke();
-        }
+
+        // Foreground wind-blown rain & ripples in front of the trees
+        drawRainDropsAndRipples(dt, strength, 1);
         ambientBgCtx.globalAlpha = 1;
     } else if (ambientBgMode === "fireflies") {
+        const cursorSpeed = Math.hypot(ambientCursor.vx, ambientCursor.vy);
+        // Soft warm lantern glow around the cursor
+        if (ambientCursor.active) {
+            const lanternGrad = ambientBgCtx.createRadialGradient(
+                ambientCursor.x, ambientCursor.y, 4,
+                ambientCursor.x, ambientCursor.y, 170
+            );
+            lanternGrad.addColorStop(0, ambientBgAccent);
+            lanternGrad.addColorStop(1, "transparent");
+            ambientBgCtx.fillStyle = lanternGrad;
+            ambientBgCtx.globalAlpha = 0.09 * strength;
+            ambientBgCtx.beginPath();
+            ambientBgCtx.arc(ambientCursor.x, ambientCursor.y, 170, 0, Math.PI * 2);
+            ambientBgCtx.fill();
+        }
         ambientBgCtx.fillStyle = ambientBgAccent;
         for (let i = 0; i < ambientBgParticles.length; i += 1) {
             const orb = ambientBgParticles[i];
-            orb.x += (orb.vx + Math.sin(ambientBgTime * 0.9 + orb.phase) * 14) * dt;
-            orb.y += orb.vy * dt;
+            let extraVx = 0;
+            let extraVy = 0;
+            let nearBoost = 0;
+            if (ambientCursor.active) {
+                const dx = ambientCursor.x - orb.x;
+                const dy = ambientCursor.y - orb.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 240 && dist > 1) {
+                    const pull = 1 - dist / 240;
+                    nearBoost = pull;
+                    const nx = dx / dist;
+                    const ny = dy / dist;
+                    if (cursorSpeed > 820) {
+                        // Fast swipe playfully scatters fireflies outward
+                        extraVx = -nx * 190 * pull;
+                        extraVy = -ny * 190 * pull;
+                    } else {
+                        // Gentle lantern orbit/attraction toward the cursor
+                        extraVx = (nx * 46 - ny * 38) * pull;
+                        extraVy = (ny * 46 + nx * 38) * pull;
+                    }
+                }
+            }
+            orb.x += (orb.vx + Math.sin(ambientBgTime * 0.9 + orb.phase) * 14 + extraVx) * dt;
+            orb.y += (orb.vy + extraVy) * dt;
             if (orb.y < -12) {
                 orb.y = ambientBgHeight + 12;
                 orb.x = Math.random() * ambientBgWidth;
@@ -4263,19 +6096,30 @@ function drawAmbientBgFrame(now) {
                 orb.x = -12;
             }
             const pulse = 0.45 + 0.55 * Math.sin(ambientBgTime * orb.twinkle + orb.phase);
-            ambientBgCtx.globalAlpha = (0.14 + pulse * 0.46) * (0.45 + strength * 0.55);
+            ambientBgCtx.globalAlpha = Math.min(0.95, (0.14 + pulse * 0.46 + nearBoost * 0.34) * (0.45 + strength * 0.55));
             ambientBgCtx.beginPath();
-            ambientBgCtx.arc(orb.x, orb.y, orb.r * (0.85 + pulse * 0.3), 0, Math.PI * 2);
+            ambientBgCtx.arc(orb.x, orb.y, orb.r * (0.85 + pulse * 0.3 + nearBoost * 0.45), 0, Math.PI * 2);
             ambientBgCtx.fill();
-            ambientBgCtx.globalAlpha = (0.06 + pulse * 0.14) * strength;
+            ambientBgCtx.globalAlpha = Math.min(0.45, (0.06 + pulse * 0.14 + nearBoost * 0.16) * strength);
             ambientBgCtx.beginPath();
-            ambientBgCtx.arc(orb.x, orb.y, orb.r * 3.1, 0, Math.PI * 2);
+            ambientBgCtx.arc(orb.x, orb.y, orb.r * (3.1 + nearBoost * 1.4), 0, Math.PI * 2);
             ambientBgCtx.fill();
         }
         ambientBgCtx.globalAlpha = 1;
     } else if (ambientBgMode === "aurora") {
+        // Smoothly lag cursor position so aurora curtains flow like silk
+        const targetAx = ambientCursor.active ? ambientCursor.x : ambientBgWidth * 0.5;
+        const targetAy = ambientCursor.active ? ambientCursor.y : ambientBgHeight * 0.4;
+        if (!ambientCursor.auroraX && !ambientCursor.auroraY) {
+            ambientCursor.auroraX = targetAx;
+            ambientCursor.auroraY = targetAy;
+        }
+        ambientCursor.auroraX += (targetAx - ambientCursor.auroraX) * Math.min(1, dt * 3.8);
+        ambientCursor.auroraY += (targetAy - ambientCursor.auroraY) * Math.min(1, dt * 3.8);
+
         const ribbons = 3;
         const step = Math.max(24, Math.round(ambientBgWidth / 48));
+        const cursorSpread = Math.max(180, ambientBgWidth * 0.18);
         for (let r = 0; r < ribbons; r += 1) {
             const baseY = ambientBgHeight * (0.24 + r * 0.24);
             const amp = (28 + r * 14) * (0.5 + strength * 0.65);
@@ -4286,14 +6130,39 @@ function drawAmbientBgFrame(now) {
             for (let x = 0; x <= ambientBgWidth + step; x += step) {
                 const wave = Math.sin(x * 0.0028 + ambientBgTime * (0.45 + r * 0.12) + r * 1.8) * amp
                     + Math.cos(x * 0.0052 - ambientBgTime * 0.3 + r) * (amp * 0.35);
-                ambientBgCtx.lineTo(x, baseY + wave);
+                let cursorPull = 0;
+                if (ambientCursor.active) {
+                    const dx = (x - ambientCursor.auroraX) / cursorSpread;
+                    const gauss = Math.exp(-(dx * dx));
+                    const pullStrength = 0.48 - r * 0.08;
+                    cursorPull = (ambientCursor.auroraY - baseY) * gauss * pullStrength * (0.65 + strength * 0.35);
+                }
+                ambientBgCtx.lineTo(x, baseY + wave + cursorPull);
             }
             ambientBgCtx.lineTo(ambientBgWidth, ambientBgHeight);
             ambientBgCtx.closePath();
             ambientBgCtx.fill();
         }
+        // Soft shimmer veil trailing the cursor across the aurora
+        if (ambientCursor.active) {
+            const veilGrad = ambientBgCtx.createRadialGradient(
+                ambientCursor.auroraX, ambientCursor.auroraY, 8,
+                ambientCursor.auroraX, ambientCursor.auroraY, 260
+            );
+            veilGrad.addColorStop(0, ambientBgAccent);
+            veilGrad.addColorStop(1, "transparent");
+            ambientBgCtx.fillStyle = veilGrad;
+            ambientBgCtx.globalAlpha = 0.085 * strength;
+            ambientBgCtx.beginPath();
+            ambientBgCtx.arc(ambientCursor.auroraX, ambientCursor.auroraY, 260, 0, Math.PI * 2);
+            ambientBgCtx.fill();
+        }
         ambientBgCtx.globalAlpha = 1;
     }
+
+    // Dampen cursor velocity smoothly when the pointer stops moving
+    ambientCursor.vx *= Math.max(0, 1 - dt * 5);
+    ambientCursor.vy *= Math.max(0, 1 - dt * 5);
 
     ambientBgFrame = requestAnimationFrame(drawAmbientBgFrame);
 }
@@ -4314,7 +6183,7 @@ function startAmbientBg() {
 }
 
 function updateAmbientBg(mode, intensity, save = true) {
-    const allowedModes = new Set(["none", "petals", "rain", "fireflies", "aurora"]);
+    const allowedModes = new Set(["none", "petals", "rain", "rain-trees", "fireflies", "aurora"]);
     ambientBgMode = allowedModes.has(mode) ? mode : "rain";
     const numericIntensity = Number(intensity);
     ambientBgIntensity = Number.isFinite(numericIntensity) && numericIntensity >= 0 && numericIntensity <= 100
@@ -4326,11 +6195,23 @@ function updateAmbientBg(mode, intensity, save = true) {
     }
     if (ambientBgIntensityInput) {
         ambientBgIntensityInput.value = String(ambientBgIntensity);
+        ambientBgIntensityInput.style.setProperty("--slider-progress", `${ambientBgIntensity}%`);
     }
     if (ambientBgIntensityValue) {
         ambientBgIntensityValue.value = `${ambientBgIntensity}%`;
         ambientBgIntensityValue.textContent = `${ambientBgIntensity}%`;
     }
+    if (welcomeBgIntensityInput) {
+        welcomeBgIntensityInput.value = String(ambientBgIntensity);
+        welcomeBgIntensityInput.style.setProperty("--slider-progress", `${ambientBgIntensity}%`);
+    }
+    if (welcomeBgIntensityValue) {
+        welcomeBgIntensityValue.value = `${ambientBgIntensity}%`;
+        welcomeBgIntensityValue.textContent = `${ambientBgIntensity}%`;
+    }
+    welcomeAtmoButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.welcomeAtmo === ambientBgMode));
+    });
 
     if (save) {
         localStorage.setItem("velvet-bg-mode", ambientBgMode);
@@ -4344,7 +6225,7 @@ function updateAmbientBg(mode, intensity, save = true) {
     }
 
     updatePetalIntensity(0, false);
-    refreshAmbientBgColors();
+    refreshAmbientBgColors(false);
     seedAmbientBgParticles();
     startAmbientBg();
 }
@@ -4354,6 +6235,9 @@ ambientBgModeSelect?.addEventListener("change", () => {
 });
 ambientBgIntensityInput?.addEventListener("input", () => {
     updateAmbientBg(ambientBgMode, ambientBgIntensityInput.value);
+});
+welcomeBgIntensityInput?.addEventListener("input", () => {
+    updateAmbientBg(ambientBgMode, welcomeBgIntensityInput.value);
 });
 window.addEventListener("resize", resizeAmbientBg, { passive: true });
 document.addEventListener("visibilitychange", () => {
@@ -4369,6 +6253,9 @@ petalIntensityInput?.addEventListener("input", () => {
 });
 jellyIntensityInput?.addEventListener("input", () => {
     updateJellyIntensity(jellyIntensityInput.value);
+});
+welcomeJellyIntensityInput?.addEventListener("input", () => {
+    updateJellyIntensity(welcomeJellyIntensityInput.value);
 });
 document.addEventListener("pointerdown", (event) => {
     const target = event.target.closest(jellyPopSelector);
@@ -4389,22 +6276,68 @@ function flushPointerMove() {
         return;
     }
 
-    const hoveredDockList = event.target.closest(".social-link-list, .bottom-bar-list");
+    // Track global cursor position and velocity for reactive atmospheres
+    const now = performance.now();
+    if (ambientCursor.lastX !== null && ambientCursor.lastTime > 0) {
+        const elapsed = Math.max((now - ambientCursor.lastTime) / 1000, 0.008);
+        const rawVx = (event.clientX - ambientCursor.lastX) / elapsed;
+        const rawVy = (event.clientY - ambientCursor.lastY) / elapsed;
+        ambientCursor.vx = ambientCursor.vx * 0.45 + Math.max(-2200, Math.min(2200, rawVx)) * 0.55;
+        ambientCursor.vy = ambientCursor.vy * 0.45 + Math.max(-2200, Math.min(2200, rawVy)) * 0.55;
+    }
+    ambientCursor.x = event.clientX;
+    ambientCursor.y = event.clientY;
+    ambientCursor.lastX = event.clientX;
+    ambientCursor.lastY = event.clientY;
+    ambientCursor.lastTime = now;
+    ambientCursor.active = true;
+
+    // Gentle cursor breeze wake on falling petals
+    if (ambientBgMode === "petals" && targetPetals > 0) {
+        const radius = 128;
+        const pushScale = Math.min(1.6, 0.55 + Math.hypot(ambientCursor.vx, ambientCursor.vy) / 900);
+        for (let i = 0; i < rosePetals.length; i += 1) {
+            const petal = rosePetals[i];
+            if (petal.hidden || petal.classList.contains("is-landed")) {
+                continue;
+            }
+            const rect = petal.getBoundingClientRect();
+            const px = rect.left + rect.width * 0.5;
+            const py = rect.top + rect.height * 0.5;
+            const dx = px - event.clientX;
+            const dy = py - event.clientY;
+            const dist = Math.hypot(dx, dy);
+            if (dist < radius && dist > 1) {
+                const force = (1 - dist / radius) * pushScale;
+                const driftX = (Number(petal.dataset.driftX) || 0) + (dx / dist) * 34 * force + ambientCursor.vx * 0.028 * force;
+                const driftY = (Number(petal.dataset.driftY) || 0) + (dy / dist) * 18 * force + ambientCursor.vy * 0.015 * force;
+                const clampedX = Math.max(-180, Math.min(180, driftX));
+                const clampedY = Math.max(-90, Math.min(110, driftY));
+                petal.dataset.driftX = clampedX.toFixed(1);
+                petal.dataset.driftY = clampedY.toFixed(1);
+                petal.style.translate = `${clampedX.toFixed(1)}px ${clampedY.toFixed(1)}px`;
+            }
+        }
+    }
+
+    const hoveredDockList = event.target.closest(".bottom-bar-list");
     if (hoveredDockList) {
-        const links = [...hoveredDockList.querySelectorAll(".social-link, .bottom-bar-link")];
+        const isVerticalDock = (navigationDock.dataset.dockPosition === "left" || navigationDock.dataset.dockPosition === "right")
+            && window.innerWidth > 700;
+        const links = [...hoveredDockList.querySelectorAll(".bottom-bar-link")];
         const measurements = links.map((link) => ({
             link,
             bounds: link.getBoundingClientRect(),
-            width: link.offsetWidth
+            size: isVerticalDock ? link.offsetHeight : link.offsetWidth
         }));
         hoveredDockList.classList.add("is-magnifying");
-        measurements.forEach(({ link, bounds, width }) => {
+        measurements.forEach(({ link, bounds, size }) => {
             const distance = Math.hypot(
                 event.clientX - (bounds.left + bounds.width / 2),
                 event.clientY - (bounds.top + bounds.height / 2)
             );
             const scale = 1 + 0.5 * Math.max(0, 1 - distance / 200);
-            const extraSpace = width * (scale - 1);
+            const extraSpace = size * (scale - 1);
             link.style.setProperty("--dock-scale", scale.toFixed(3));
             link.style.setProperty("--dock-gap", `${(extraSpace / 2).toFixed(2)}px`);
             link.style.zIndex = String(Math.round(scale * 100));
@@ -4478,12 +6411,25 @@ document.addEventListener("pointerup", (event) => {
 });
 document.addEventListener("pointercancel", () => {
     lastPetalSwipe = null;
+    ambientCursor.active = false;
+    ambientCursor.lastX = null;
+    ambientCursor.lastY = null;
+});
+document.addEventListener("pointerleave", () => {
+    ambientCursor.active = false;
+    ambientCursor.lastX = null;
+    ambientCursor.lastY = null;
+});
+window.addEventListener("blur", () => {
+    ambientCursor.active = false;
+    ambientCursor.lastX = null;
+    ambientCursor.lastY = null;
 });
 
 dockLists.forEach((dockList) => {
     dockList.addEventListener("pointerleave", () => {
         dockList.classList.remove("is-magnifying");
-        dockList.querySelectorAll(".social-link, .bottom-bar-link").forEach((link) => {
+        dockList.querySelectorAll(".bottom-bar-link").forEach((link) => {
             link.style.removeProperty("--dock-scale");
             link.style.removeProperty("--dock-gap");
             link.style.removeProperty("z-index");
@@ -4512,6 +6458,10 @@ document.addEventListener("keydown", (event) => {
     }
 
     if (event.key === "Escape") {
+        if (welcomeOverlay && !welcomeOverlay.hidden) {
+            closeWelcomeModal();
+            return;
+        }
         proxySettings.open = false;
         if (document.fullscreenElement === proxyStage) {
             void document.exitFullscreen().catch((error) => {
@@ -4553,10 +6503,15 @@ const initialTheme = themeChoices.some((choice) => choice.value === savedTheme)
     : "velvet";
 themeChoices.find((choice) => choice.value === initialTheme).checked = true;
 applyTheme(initialTheme);
+const savedDockPosition = localStorage.getItem(DOCK_POSITION_KEY) || "bottom";
+applyDockPosition(savedDockPosition, false);
 resizeAmbientBg();
 const savedAmbientBgMode = localStorage.getItem("velvet-bg-mode") || "rain";
 const savedAmbientBgIntensity = localStorage.getItem("velvet-bg-intensity");
 updateAmbientBg(savedAmbientBgMode, savedAmbientBgIntensity === null ? 60 : savedAmbientBgIntensity, false);
+if (!localStorage.getItem(ONBOARDED_KEY)) {
+    openWelcomeModal();
+}
 </script>
 </body>
 </html>
